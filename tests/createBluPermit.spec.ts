@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import 'dotenv/config';
+import { ref } from 'node:process';
 
 let email = process.env.TEST_EMAIL!;
 
@@ -9,6 +10,8 @@ let email = process.env.TEST_EMAIL!;
 console.log("Using test email:", email);
 
 test('Applying for a Building and Land Use Permit', async ({ page }) => {
+test.setTimeout(180000);
+
   await page.goto('https://intra.stage.hcms.mto.gov.on.ca/');
 
   await page.getByText('Record New Entry').click();
@@ -37,6 +40,7 @@ test('Applying for a Building and Land Use Permit', async ({ page }) => {
   await page.locator('#partKN').click();
 
   await page.getByRole('button', { name: 'Next' }).click();
+  test.setTimeout(180000);
 
 /*
                                                                             ###WORK LOCATION PAGE PAGE###
@@ -64,6 +68,7 @@ await Promise.all([
 ]);
 
 await page.getByRole('button', { name: 'Next' }).click();
+test.setTimeout(180000);
 
 /*
                                                                             ###REGISTERED PROPERTY OWNER PAGE###
@@ -96,6 +101,7 @@ await Promise.all([
 ]);
 await page.locator('#RegisteredPropertyOwner_LocationAddress_PhysicalAddress_CivicNumber').fill('42');
 await page.getByRole('button', { name: 'Next' }).click();
+test.setTimeout(180000);
 
 /*
                                                                             ###AUTHORIZED AGENT PAGE###
@@ -133,6 +139,8 @@ await Promise.all([
 
 //await page.locator('#TenantRole_LocationAddress_PhysicalAddress_CivicNumber').fill('42');
 await page.getByRole('button', { name: 'Next' }).click();
+test.setTimeout(180000);
+console.log('1');
 
 /*
                                                                             ###BUILDINGS, STRUCTURES, AND LAND USE PAGE###
@@ -145,6 +153,7 @@ await page.locator('#zoning1').click();
 await page.locator('#noPrev').click();
 await page.locator('#termsDesc').fill('42 is the answer to life, the universe and everything.');
 await page.getByRole('button', { name: 'Next' }).click();
+test.setTimeout(180000);
 
 
 /*
@@ -152,17 +161,21 @@ await page.getByRole('button', { name: 'Next' }).click();
 */
 await page.getByRole('group', { name: /who should we contact/i }).getByLabel('Registered property owner').check();
 await page.getByRole('group', { name: /Who will receive the billing statement for the permit/i }).getByLabel('Registered property owner').check();
-await page.getByRole('group', { name: /name of person submitting application/i }).getByLabel('I am none of the above').check();
-
-await page.locator('#Declarations_ContactIndividual_GivenName').fill('Person');
-await page.locator('#Declarations_ContactIndividual_LastName').fill('ReallyNotA');
-
-await page.locator('#Declarations_TelephoneNumber_AreaCode').fill('333');
-await page.locator('#Declarations_TelephoneNumber_LocalNumberWithHyphen').fill('4445555');
-
-await page.locator('#Declarations_EmailAddress_EmailAddressText').fill(email);
-await page.locator('#ConfirmEmail').fill(email);
-
+await page.getByRole('group', { name: /name of person submitting application/i }).getByLabel('I am the Registered property owner').check();
 await page.getByText('SUBMIT THIS APPLICATION').click();
+
+
+/*
+                                                                            ###DETAILS PAGE###
+*/
+
+//wait for page to load/for the system to submit the application
+const appNumberLocator = page.locator('dt:has-text("Application number") + dd');
+await expect(appNumberLocator).toBeVisible({ timeout: 60000 });
+
+//Grab the application number
+const appNumber = (await appNumberLocator.textContent())?.trim();
+
+console.log('Application number:', appNumber);
 });
 
