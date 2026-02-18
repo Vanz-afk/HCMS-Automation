@@ -282,18 +282,13 @@ function App() {
     //Display to the user that the site is "loading" (really it's just the backend running the tests)
     setIsLoading(true)
 
-    //Actually send data to backend
-    
-    
+    //Actually send data to backend and recieve array of file numbers
     sendJsonAndRecieveDataArray(dataStr);
 
 
     console.log("JSON Data to send to backend:", dataStr)
     
      
-
-    
-
       //TO DO DISPLAY LOADING WHEEL ON SCREEN
       //npx shadcn@latest add progress
       
