@@ -1,0 +1,1384 @@
+{
+  "root": {
+    "Public": {
+      "Permit": {
+        "BLU": {
+          "No Status": [
+            "console.log('Lorem')",
+            "console.log('ipsum')",
+            "console.log('dolor')",
+            "console.log('sit')"
+          ],
+          "Permit Application On Hold": [
+            "console.log('amet,')",
+            "console.log('consectetur')",
+            "console.log('adipiscing')",
+            "console.log('elit.')"
+          ],
+          "Permit Approved (Pending Payment)": [
+            "console.log('Etiam')",
+            "console.log('iaculis')",
+            "console.log('eu')",
+            "console.log('ipsum')"
+          ],
+          "No Permit Required": [
+            "console.log('ac')",
+            "console.log('egestas.')",
+            "console.log('Integer')",
+            "console.log('vehicula')"
+          ],
+          "Permit Canceled": [
+            "console.log('ipsum')",
+            "console.log('erat.')",
+            "console.log('Suspendisse')",
+            "console.log('potenti.')"
+          ],
+          "Post permit issuance": [
+            "console.log('Curabitur')",
+            "console.log('ut')",
+            "console.log('lectus')",
+            "console.log('elementum,')"
+          ],
+          "Pending payment": [
+            "console.log('venenatis')",
+            "console.log('nisl')",
+            "console.log('sed,')",
+            "console.log('ullamcorper')"
+          ],
+          "Permit Expired": [
+            "console.log('elit.')",
+            "console.log('Integer')",
+            "console.log('mi')",
+            "console.log('odio,')"
+          ],
+          "Permit Issued": [
+            "console.log('iaculis')",
+            "console.log('id')",
+            "console.log('molestie')",
+            "console.log('sit')"
+          ],
+          "PSC CMO": [
+            "console.log('amet,')",
+            "console.log('convallis')",
+            "console.log('id')",
+            "console.log('est.')"
+          ],
+          "Approval menu from manager": [
+            "console.log('Aenean')",
+            "console.log('eget')",
+            "console.log('augue')",
+            "console.log('non')"
+          ],
+          "Permit application declined": [
+            "console.log('dui')",
+            "console.log('pretium')",
+            "console.log('tempus.')",
+            "console.log('In')"
+          ],
+          "Permit application withdrawn by client": [
+            "console.log('ac')",
+            "console.log('nisi')",
+            "console.log('ultricies,')",
+            "console.log('condimentum')"
+          ],
+          "Permit replacement": [
+            "console.log('lorem')",
+            "console.log('ac,')",
+            "console.log('consequat')",
+            "console.log('tortor.')"
+          ],
+          "Permit version update": [
+            "console.log('Praesent')",
+            "console.log('pretium')",
+            "console.log('molestie')",
+            "console.log('tellus,')"
+          ]
+        },
+        "Sign": {
+          "No Status": [
+            "console.log('nec')",
+            "console.log('scelerisque')",
+            "console.log('purus')",
+            "console.log('ultrices')"
+          ],
+          "Permit Application On Hold": [
+            "console.log('nec.')",
+            "console.log('In')",
+            "console.log('quis')",
+            "console.log('interdum')"
+          ],
+          "Permit Approved (Pending Payment)": [
+            "console.log('sapien.')",
+            "console.log('Duis')",
+            "console.log('ac')",
+            "console.log('erat')"
+          ],
+          "No Permit Required": [
+            "console.log('venenatis,')",
+            "console.log('interdum')",
+            "console.log('eros')",
+            "console.log('a,')"
+          ],
+          "Permit Canceled": [
+            "console.log('molestie')",
+            "console.log('risus.')",
+            "console.log('Nullam')",
+            "console.log('ultrices')"
+          ],
+          "Post permit issuance": [
+            "console.log('magna')",
+            "console.log('vitae')",
+            "console.log('tortor')",
+            "console.log('mattis,')"
+          ],
+          "Pending payment": [
+            "console.log('quis')",
+            "console.log('pulvinar')",
+            "console.log('purus')",
+            "console.log('posuere.')"
+          ],
+          "Permit Expired": [
+            "console.log('Donec')",
+            "console.log('tortor')",
+            "console.log('massa,')",
+            "console.log('lobortis')"
+          ],
+          "Permit Issued": [
+            "console.log('non')",
+            "console.log('tellus')",
+            "console.log('in,')",
+            "console.log('egestas')"
+          ],
+          "PSC CMO": [
+            "console.log('rutrum')",
+            "console.log('lectus.')",
+            "console.log('Nulla')",
+            "console.log('eget')"
+          ],
+          "Approval menu from manager": [
+            "console.log('dolor')",
+            "console.log('gravida,')",
+            "console.log('maximus')",
+            "console.log('lacus')"
+          ],
+          "Permit application declined": [
+            "console.log('eu,')",
+            "console.log('pellentesque')",
+            "console.log('ex.')",
+            "console.log('Nulla')"
+          ],
+          "Permit application withdrawn by client": [
+            "console.log('et')",
+            "console.log('libero')",
+            "console.log('sed')",
+            "console.log('nibh')"
+          ],
+          "Permit replacement": [
+            "console.log('accumsan')",
+            "console.log('commodo.')",
+            "console.log('Integer')",
+            "console.log('aliquet')"
+          ],
+          "Permit version update": [
+            "console.log('orci')",
+            "console.log('et')",
+            "console.log('diam')",
+            "console.log('convallis,')"
+          ]
+        },
+        "Entrance": {
+          "No Status": [
+            "console.log('eget')",
+            "console.log('laoreet')",
+            "console.log('turpis')",
+            "console.log('congue.')"
+          ],
+          "Permit Application On Hold": [
+            "console.log('Proin')",
+            "console.log('ac')",
+            "console.log('dui')",
+            "console.log('felis.')"
+          ],
+          "Permit Approved (Pending Payment)": [
+            "console.log('Vestibulum')",
+            "console.log('a')",
+            "console.log('condimentum')",
+            "console.log('justo,')"
+          ],
+          "No Permit Required": [
+            "console.log('ut')",
+            "console.log('congue')",
+            "console.log('arcu.')",
+            "console.log('Duis')"
+          ],
+          "Permit Canceled": [
+            "console.log('posuere')",
+            "console.log('sit')",
+            "console.log('amet')",
+            "console.log('arcu')"
+          ],
+          "Post permit issuance": [
+            "console.log('ac')",
+            "console.log('molestie.')",
+            "console.log('Duis')",
+            "console.log('scelerisque')"
+          ],
+          "Pending payment": [
+            "console.log('est')",
+            "console.log('sed')",
+            "console.log('leo')",
+            "console.log('pretium')"
+          ],
+          "Permit Expired": [
+            "console.log('finibus.')",
+            "console.log('Vestibulum')",
+            "console.log('pretium')",
+            "console.log('lobortis')"
+          ],
+          "Permit Issued": [
+            "console.log('libero,')",
+            "console.log('non')",
+            "console.log('vulputate')",
+            "console.log('purus')"
+          ],
+          "PSC CMO": [
+            "console.log('tempor')",
+            "console.log('sodales.')",
+            "console.log('Maecenas')",
+            "console.log('ut')"
+          ],
+          "Approval menu from manager": [
+            "console.log('massa')",
+            "console.log('eget')",
+            "console.log('justo')",
+            "console.log('accumsan')"
+          ],
+          "Permit application declined": [
+            "console.log('pulvinar.')",
+            "console.log('Ut')",
+            "console.log('posuere')",
+            "console.log('non')"
+          ],
+          "Permit application withdrawn by client": [
+            "console.log('turpis')",
+            "console.log('sit')",
+            "console.log('amet')",
+            "console.log('congue.')"
+          ],
+          "Permit replacement": [
+            "console.log('Nullam')",
+            "console.log('tempus')",
+            "console.log('ligula')",
+            "console.log('arcu,')"
+          ],
+          "Permit version update": [
+            "console.log('ac')",
+            "console.log('iaculis')",
+            "console.log('massa')",
+            "console.log('aliquet')"
+          ]
+        },
+        "Encroachment Sign": {
+          "No Status": [
+            "console.log('euismod.')",
+            "console.log('Maecenas')",
+            "console.log('consequat')",
+            "console.log('sed')"
+          ],
+          "Permit Application On Hold": [
+            "console.log('mauris')",
+            "console.log('quis')",
+            "console.log('ultrices.')",
+            "console.log('Donec')"
+          ],
+          "Permit Approved (Pending Payment)": [
+            "console.log('malesuada')",
+            "console.log('euismod')",
+            "console.log('luctus.')",
+            "console.log('Donec')"
+          ],
+          "No Permit Required": [
+            "console.log('ut')",
+            "console.log('lacus')",
+            "console.log('malesuada,')",
+            "console.log('venenatis')"
+          ],
+          "Permit Canceled": [
+            "console.log('odio')",
+            "console.log('sed,')",
+            "console.log('dictum')",
+            "console.log('erat.')"
+          ],
+          "Post permit issuance": [
+            "console.log('Cras')",
+            "console.log('fermentum')",
+            "console.log('sed')",
+            "console.log('tortor')"
+          ],
+          "Pending payment": [
+            "console.log('ut')",
+            "console.log('rutrum.')",
+            "console.log('Sed')",
+            "console.log('pretium')"
+          ],
+          "Permit Expired": [
+            "console.log('accumsan')",
+            "console.log('felis')",
+            "console.log('eget')",
+            "console.log('luctus.')"
+          ],
+          "Permit Issued": [
+            "console.log('Proin')",
+            "console.log('porta')",
+            "console.log('condimentum')",
+            "console.log('dolor')"
+          ],
+          "PSC CMO": [
+            "console.log('vel')",
+            "console.log('sagittis.')",
+            "console.log('Ut')",
+            "console.log('a')"
+          ],
+          "Approval menu from manager": [
+            "console.log('tortor')",
+            "console.log('ex.')",
+            "console.log('Phasellus')",
+            "console.log('a')"
+          ],
+          "Permit application declined": [
+            "console.log('suscipit')",
+            "console.log('purus.')",
+            "console.log('Vestibulum')",
+            "console.log('nec')"
+          ],
+          "Permit application withdrawn by client": [
+            "console.log('urna')",
+            "console.log('quis')",
+            "console.log('ligula')",
+            "console.log('tincidunt')"
+          ],
+          "Permit replacement": [
+            "console.log('ultricies')",
+            "console.log('blandit')",
+            "console.log('a')",
+            "console.log('lectus.')"
+          ],
+          "Permit version update": [
+            "console.log('Sed')",
+            "console.log('ut')",
+            "console.log('quam')",
+            "console.log('lorem.')"
+          ]
+        },
+        "Encroachment Util": {
+          "No Status": [
+            "console.log('Nam')",
+            "console.log('in')",
+            "console.log('risus')",
+            "console.log('eleifend,')"
+          ],
+          "Permit Application On Hold": [
+            "console.log('iaculis')",
+            "console.log('felis')",
+            "console.log('in,')",
+            "console.log('congue')"
+          ],
+          "Permit Approved (Pending Payment)": [
+            "console.log('nunc.')",
+            "console.log('Etiam')",
+            "console.log('dignissim')",
+            "console.log('neque')"
+          ],
+          "No Permit Required": [
+            "console.log('enim,')",
+            "console.log('eget')",
+            "console.log('interdum')",
+            "console.log('augue')"
+          ],
+          "Permit Canceled": [
+            "console.log('laoreet')",
+            "console.log('eget.')",
+            "console.log('Nam')",
+            "console.log('bibendum')"
+          ],
+          "Post permit issuance": [
+            "console.log('felis')",
+            "console.log('nisi,')",
+            "console.log('non')",
+            "console.log('pharetra')"
+          ],
+          "Pending payment": [
+            "console.log('urna')",
+            "console.log('posuere')",
+            "console.log('nec.')",
+            "console.log('Quisque')"
+          ],
+          "Permit Expired": [
+            "console.log('id')",
+            "console.log('velit')",
+            "console.log('nec')",
+            "console.log('justo')"
+          ],
+          "Permit Issued": [
+            "console.log('gravida')",
+            "console.log('consectetur')",
+            "console.log('eget')",
+            "console.log('a')"
+          ],
+          "PSC CMO": [
+            "console.log('enim.')",
+            "console.log('Fusce')",
+            "console.log('quis')",
+            "console.log('nisl')"
+          ],
+          "Approval menu from manager": [
+            "console.log('dictum,')",
+            "console.log('tincidunt')",
+            "console.log('sapien')",
+            "console.log('at,')"
+          ],
+          "Permit application declined": [
+            "console.log('convallis')",
+            "console.log('quam.')",
+            "console.log('Praesent')",
+            "console.log('massa')"
+          ],
+          "Permit application withdrawn by client": [
+            "console.log('nisi,')",
+            "console.log('efficitur')",
+            "console.log('a')",
+            "console.log('nisl')"
+          ],
+          "Permit replacement": [
+            "console.log('a,')",
+            "console.log('mollis')",
+            "console.log('semper')",
+            "console.log('mi.')"
+          ],
+          "Permit version update": [
+            "console.log('Nunc')",
+            "console.log('malesuada')",
+            "console.log('consequat')",
+            "console.log('efficitur.')"
+          ]
+        },
+        "Encroachment Other": {
+          "No Status": [
+            "console.log('Proin')",
+            "console.log('tincidunt')",
+            "console.log('enim')",
+            "console.log('quis')"
+          ],
+          "Permit Application On Hold": [
+            "console.log('posuere')",
+            "console.log('venenatis.')",
+            "console.log('Etiam')",
+            "console.log('vitae')"
+          ],
+          "Permit Approved (Pending Payment)": [
+            "console.log('augue')",
+            "console.log('non')",
+            "console.log('sem')",
+            "console.log('lacinia')"
+          ],
+          "No Permit Required": [
+            "console.log('suscipit')",
+            "console.log('ac')",
+            "console.log('vel')",
+            "console.log('dui.')"
+          ],
+          "Permit Canceled": [
+            "console.log('Morbi')",
+            "console.log('cursus')",
+            "console.log('a')",
+            "console.log('ipsum')"
+          ],
+          "Post permit issuance": [
+            "console.log('et')",
+            "console.log('congue.')",
+            "console.log('Nam')",
+            "console.log('quis')"
+          ],
+          "Pending payment": [
+            "console.log('dapibus')",
+            "console.log('tellus.')",
+            "console.log('Integer')",
+            "console.log('at')"
+          ],
+          "Permit Expired": [
+            "console.log('massa')",
+            "console.log('sollicitudin,')",
+            "console.log('pellentesque')",
+            "console.log('leo')"
+          ],
+          "Permit Issued": [
+            "console.log('non,')",
+            "console.log('vestibulum')",
+            "console.log('tellus.')",
+            "console.log('Nullam')"
+          ],
+          "PSC CMO": [
+            "console.log('mattis')",
+            "console.log('non')",
+            "console.log('urna')",
+            "console.log('quis')"
+          ],
+          "Approval menu from manager": [
+            "console.log('porta.')",
+            "console.log('Praesent')",
+            "console.log('rutrum')",
+            "console.log('ultrices')"
+          ],
+          "Permit application declined": [
+            "console.log('pharetra.')",
+            "console.log('Donec')",
+            "console.log('non')",
+            "console.log('blandit')"
+          ],
+          "Permit application withdrawn by client": [
+            "console.log('sem.')",
+            "console.log('Vestibulum')",
+            "console.log('a')",
+            "console.log('nisi')"
+          ],
+          "Permit replacement": [
+            "console.log('venenatis,')",
+            "console.log('porta')",
+            "console.log('magna')",
+            "console.log('quis,')"
+          ],
+          "Permit version update": [
+            "console.log('congue')",
+            "console.log('diam.')",
+            "console.log('Suspendisse')",
+            "console.log('convallis')"
+          ]
+        }
+      },
+      "LDR": {
+        "Site Specific": {
+          "No Status": [
+            "console.log('ac')",
+            "console.log('lacus')",
+            "console.log('sed')",
+            "console.log('pretium.')"
+          ],
+          "LDR Review processes": [
+            "console.log('Donec')",
+            "console.log('eu')",
+            "console.log('rhoncus')",
+            "console.log('eros,')"
+          ],
+          "Initial review complete": [
+            "console.log('accumsan')",
+            "console.log('fermentum')",
+            "console.log('turpis.')",
+            "console.log('Etiam')"
+          ],
+          "Initial review complete / final comments": [
+            "console.log('cursus')",
+            "console.log('magna')",
+            "console.log('eget')",
+            "console.log('augue')"
+          ],
+          "Interim correspondence": [
+            "console.log('elementum')",
+            "console.log('cursus.')",
+            "console.log('Phasellus')",
+            "console.log('non')"
+          ],
+          "No LDR required": [
+            "console.log('blandit')",
+            "console.log('ipsum,')",
+            "console.log('nec')",
+            "console.log('pharetra')"
+          ],
+          "Withdraw": [
+            "console.log('lacus.')",
+            "console.log('Nunc')",
+            "console.log('vel')",
+            "console.log('libero')"
+          ],
+          "Final correspondence": [
+            "console.log('id')",
+            "console.log('sapien')",
+            "console.log('rutrum')",
+            "console.log('sodales.')"
+          ],
+          "Clarification": [
+            "console.log('Maecenas')",
+            "console.log('condimentum')",
+            "console.log('eget')",
+            "console.log('mauris')"
+          ]
+        },
+        "Non-Site Specific": {
+          "No Status": [
+            "console.log('vel')",
+            "console.log('imperdiet.')",
+            "console.log('Nullam')",
+            "console.log('tincidunt')"
+          ],
+          "LDR Review processes": [
+            "console.log('est')",
+            "console.log('et')",
+            "console.log('enim')",
+            "console.log('fermentum')"
+          ],
+          "Initial review complete": [
+            "console.log('maximus.')",
+            "console.log('Nam')",
+            "console.log('ac')",
+            "console.log('finibus')"
+          ],
+          "Initial review complete / final comments": [
+            "console.log('ex.')",
+            "console.log('Vivamus')",
+            "console.log('sed')",
+            "console.log('feugiat')"
+          ],
+          "Interim correspondence": [
+            "console.log('arcu.')",
+            "console.log('Sed')",
+            "console.log('euismod')",
+            "console.log('sagittis')"
+          ],
+          "No LDR required": [
+            "console.log('efficitur.')",
+            "console.log('In')",
+            "console.log('maximus')",
+            "console.log('dapibus')"
+          ],
+          "Withdraw": [
+            "console.log('purus')",
+            "console.log('eu')",
+            "console.log('condimentum.')",
+            "console.log('Curabitur')"
+          ],
+          "Final correspondence": [
+            "console.log('eget')",
+            "console.log('orci')",
+            "console.log('vitae')",
+            "console.log('tortor')"
+          ],
+          "Clarification": [
+            "console.log('tempus')",
+            "console.log('tempus')",
+            "console.log('et')",
+            "console.log('in')"
+          ]
+        }
+      },
+      "Pre Consultation": {
+        "N/A": {
+          "No Status": [
+            "console.log('ipsum.')",
+            "console.log('Vivamus')",
+            "console.log('libero')",
+            "console.log('justo,')"
+          ]
+        }
+      },
+      "General Inquiry": {
+        "N/A": {
+          "No Status": [
+            "console.log('placerat')",
+            "console.log('aliquam')",
+            "console.log('aliquet')",
+            "console.log('a,')"
+          ]
+        }
+      }
+    },
+    "Employee": {
+      "Permit": {
+        "BLU": {
+          "No Status": [
+            "console.log('tincidunt')",
+            "console.log('sit')",
+            "console.log('amet')",
+            "console.log('quam.')"
+          ],
+          "Permit Application On Hold": [
+            "console.log('Nulla')",
+            "console.log('vel')",
+            "console.log('semper')",
+            "console.log('tellus,')"
+          ],
+          "Permit Approved (Pending Payment)": [
+            "console.log('vitae')",
+            "console.log('ultricies')",
+            "console.log('leo.')",
+            "console.log('Duis')"
+          ],
+          "No Permit Required": [
+            "console.log('vulputate')",
+            "console.log('non')",
+            "console.log('urna')",
+            "console.log('quis')"
+          ],
+          "Permit Canceled": [
+            "console.log('vehicula.')",
+            "console.log('Etiam')",
+            "console.log('rutrum')",
+            "console.log('enim')"
+          ],
+          "Post permit issuance": [
+            "console.log('ac')",
+            "console.log('ligula')",
+            "console.log('fringilla')",
+            "console.log('dignissim.')"
+          ],
+          "Pending payment": [
+            "console.log('Donec')",
+            "console.log('in')",
+            "console.log('mattis')",
+            "console.log('massa,')"
+          ],
+          "Permit Expired": [
+            "console.log('a')",
+            "console.log('iaculis')",
+            "console.log('tortor.')",
+            "console.log('Fusce')"
+          ],
+          "Permit Issued": [
+            "console.log('vel')",
+            "console.log('tincidunt')",
+            "console.log('leo.')",
+            "console.log('Praesent')"
+          ],
+          "PSC CMO": [
+            "console.log('nec')",
+            "console.log('pulvinar')",
+            "console.log('orci,')",
+            "console.log('non')"
+          ],
+          "Approval menu from manager": [
+            "console.log('accumsan')",
+            "console.log('dui.')",
+            "console.log('Fusce')",
+            "console.log('sagittis')"
+          ],
+          "Permit application declined": [
+            "console.log('mi')",
+            "console.log('eu')",
+            "console.log('lobortis')",
+            "console.log('blandit.')"
+          ],
+          "Permit application withdrawn by client": [
+            "console.log('Curabitur')",
+            "console.log('ut')",
+            "console.log('viverra')",
+            "console.log('enim.')"
+          ],
+          "Permit replacement": [
+            "console.log('Fusce')",
+            "console.log('vestibulum')",
+            "console.log('urna')",
+            "console.log('id')"
+          ],
+          "Permit version update": [
+            "console.log('augue')",
+            "console.log('elementum,')",
+            "console.log('eget')",
+            "console.log('finibus')"
+          ]
+        },
+        "Sign": {
+          "No Status": [
+            "console.log('felis')",
+            "console.log('laoreet.')",
+            "console.log('Vestibulum')",
+            "console.log('iaculis')"
+          ],
+          "Permit Application On Hold": [
+            "console.log('condimentum')",
+            "console.log('interdum.')",
+            "console.log('Maecenas')",
+            "console.log('porta')"
+          ],
+          "Permit Approved (Pending Payment)": [
+            "console.log('velit')",
+            "console.log('ut')",
+            "console.log('ligula')",
+            "console.log('fermentum,')"
+          ],
+          "No Permit Required": [
+            "console.log('sit')",
+            "console.log('amet')",
+            "console.log('blandit')",
+            "console.log('tellus')"
+          ],
+          "Permit Canceled": [
+            "console.log('feugiat.')",
+            "console.log('Vivamus')",
+            "console.log('molestie')",
+            "console.log('malesuada')"
+          ],
+          "Post permit issuance": [
+            "console.log('erat')",
+            "console.log('et')",
+            "console.log('tincidunt.')",
+            "console.log('Orci')"
+          ],
+          "Pending payment": [
+            "console.log('varius')",
+            "console.log('natoque')",
+            "console.log('penatibus')",
+            "console.log('et')"
+          ],
+          "Permit Expired": [
+            "console.log('magnis')",
+            "console.log('dis')",
+            "console.log('parturient')",
+            "console.log('montes,')"
+          ],
+          "Permit Issued": [
+            "console.log('nascetur')",
+            "console.log('ridiculus')",
+            "console.log('mus.')",
+            "console.log('Cras')"
+          ],
+          "PSC CMO": [
+            "console.log('maximus,')",
+            "console.log('lectus')",
+            "console.log('in')",
+            "console.log('posuere')"
+          ],
+          "Approval menu from manager": [
+            "console.log('interdum,')",
+            "console.log('lectus')",
+            "console.log('neque')",
+            "console.log('placerat')"
+          ],
+          "Permit application declined": [
+            "console.log('nibh,')",
+            "console.log('et')",
+            "console.log('dignissim')",
+            "console.log('augue')"
+          ],
+          "Permit application withdrawn by client": [
+            "console.log('est')",
+            "console.log('nec')",
+            "console.log('erat.')",
+            "console.log('Phasellus')"
+          ],
+          "Permit replacement": [
+            "console.log('ac')",
+            "console.log('est')",
+            "console.log('eget')",
+            "console.log('mauris')"
+          ],
+          "Permit version update": [
+            "console.log('efficitur')",
+            "console.log('suscipit.')",
+            "console.log('Suspendisse')",
+            "console.log('gravida')"
+          ]
+        },
+        "Entrance": {
+          "No Status": [
+            "console.log('vestibulum')",
+            "console.log('augue,')",
+            "console.log('eu')",
+            "console.log('interdum')"
+          ],
+          "Permit Application On Hold": [
+            "console.log('lorem')",
+            "console.log('aliquet')",
+            "console.log('ac.')",
+            "console.log('Sed')"
+          ],
+          "Permit Approved (Pending Payment)": [
+            "console.log('urna')",
+            "console.log('ante,')",
+            "console.log('lobortis')",
+            "console.log('a')"
+          ],
+          "No Permit Required": [
+            "console.log('malesuada')",
+            "console.log('et,')",
+            "console.log('posuere')",
+            "console.log('et')"
+          ],
+          "Permit Canceled": [
+            "console.log('elit.')",
+            "console.log('Phasellus')",
+            "console.log('et')",
+            "console.log('consequat')"
+          ],
+          "Post permit issuance": [
+            "console.log('nibh,')",
+            "console.log('non')",
+            "console.log('molestie')",
+            "console.log('mauris.')"
+          ],
+          "Pending payment": [
+            "console.log('Sed')",
+            "console.log('condimentum')",
+            "console.log('ligula')",
+            "console.log('quis')"
+          ],
+          "Permit Expired": [
+            "console.log('scelerisque')",
+            "console.log('finibus.')",
+            "console.log('Suspendisse')",
+            "console.log('massa')"
+          ],
+          "Permit Issued": [
+            "console.log('elit,')",
+            "console.log('pretium')",
+            "console.log('at')",
+            "console.log('iaculis')"
+          ],
+          "PSC CMO": [
+            "console.log('et,')",
+            "console.log('efficitur')",
+            "console.log('ac')",
+            "console.log('sapien.')"
+          ],
+          "Approval menu from manager": [
+            "console.log('Aliquam')",
+            "console.log('pulvinar')",
+            "console.log('felis')",
+            "console.log('fermentum')"
+          ],
+          "Permit application declined": [
+            "console.log('faucibus')",
+            "console.log('egestas.')",
+            "console.log('Vestibulum')",
+            "console.log('ante')"
+          ],
+          "Permit application withdrawn by client": [
+            "console.log('ipsum')",
+            "console.log('primis')",
+            "console.log('in')",
+            "console.log('faucibus')"
+          ],
+          "Permit replacement": [
+            "console.log('orci')",
+            "console.log('luctus')",
+            "console.log('et')",
+            "console.log('ultrices')"
+          ],
+          "Permit version update": [
+            "console.log('posuere')",
+            "console.log('cubilia')",
+            "console.log('curae;')",
+            "console.log('Sed')"
+          ]
+        },
+        "Encroachment Sign": {
+          "No Status": [
+            "console.log('efficitur')",
+            "console.log('maximus')",
+            "console.log('magna')",
+            "console.log('eu')"
+          ],
+          "Permit Application On Hold": [
+            "console.log('auctor.')",
+            "console.log('Vestibulum')",
+            "console.log('imperdiet')",
+            "console.log('eleifend')"
+          ],
+          "Permit Approved (Pending Payment)": [
+            "console.log('massa,')",
+            "console.log('id')",
+            "console.log('molestie')",
+            "console.log('nisi')"
+          ],
+          "No Permit Required": [
+            "console.log('malesuada')",
+            "console.log('sed.')",
+            "console.log('Mauris')",
+            "console.log('egestas')"
+          ],
+          "Permit Canceled": [
+            "console.log('ante')",
+            "console.log('diam,')",
+            "console.log('et')",
+            "console.log('porta')"
+          ],
+          "Post permit issuance": [
+            "console.log('elit')",
+            "console.log('congue')",
+            "console.log('in.')",
+            "console.log('Aenean')"
+          ],
+          "Pending payment": [
+            "console.log('eleifend')",
+            "console.log('augue')",
+            "console.log('nec')",
+            "console.log('dignissim')"
+          ],
+          "Permit Expired": [
+            "console.log('accumsan.')",
+            "console.log('Aliquam')",
+            "console.log('pharetra')",
+            "console.log('risus')"
+          ],
+          "Permit Issued": [
+            "console.log('elementum')",
+            "console.log('libero')",
+            "console.log('euismod')",
+            "console.log('sodales')"
+          ],
+          "PSC CMO": [
+            "console.log('lacinia')",
+            "console.log('eget')",
+            "console.log('elit.')",
+            "console.log('Class')"
+          ],
+          "Approval menu from manager": [
+            "console.log('aptent')",
+            "console.log('taciti')",
+            "console.log('sociosqu')",
+            "console.log('ad')"
+          ],
+          "Permit application declined": [
+            "console.log('litora')",
+            "console.log('torquent')",
+            "console.log('per')",
+            "console.log('conubia')"
+          ],
+          "Permit application withdrawn by client": [
+            "console.log('nostra,')",
+            "console.log('per')",
+            "console.log('inceptos')",
+            "console.log('himenaeos.')"
+          ],
+          "Permit replacement": [
+            "console.log('Integer')",
+            "console.log('dictum')",
+            "console.log('mauris')",
+            "console.log('maximus')"
+          ],
+          "Permit version update": [
+            "console.log('ante')",
+            "console.log('volutpat')",
+            "console.log('rutrum.')",
+            "console.log('Aenean')"
+          ]
+        },
+        "Encroachment Util": {
+          "No Status": [
+            "console.log('elementum')",
+            "console.log('tempor')",
+            "console.log('augue,')",
+            "console.log('ut')"
+          ],
+          "Permit Application On Hold": [
+            "console.log('facilisis')",
+            "console.log('diam')",
+            "console.log('mollis')",
+            "console.log('id.')"
+          ],
+          "Permit Approved (Pending Payment)": [
+            "console.log('Phasellus')",
+            "console.log('luctus')",
+            "console.log('nec')",
+            "console.log('lorem')"
+          ],
+          "No Permit Required": [
+            "console.log('sed')",
+            "console.log('luctus.')",
+            "console.log('Sed')",
+            "console.log('hendrerit')"
+          ],
+          "Permit Canceled": [
+            "console.log('dapibus')",
+            "console.log('elit,')",
+            "console.log('eu')",
+            "console.log('interdum')"
+          ],
+          "Post permit issuance": [
+            "console.log('sapien')",
+            "console.log('pharetra')",
+            "console.log('at.')",
+            "console.log('Aenean')"
+          ],
+          "Pending payment": [
+            "console.log('et')",
+            "console.log('odio')",
+            "console.log('nec')",
+            "console.log('tellus')"
+          ],
+          "Permit Expired": [
+            "console.log('tincidunt')",
+            "console.log('elementum')",
+            "console.log('et')",
+            "console.log('vestibulum')"
+          ],
+          "Permit Issued": [
+            "console.log('risus.')",
+            "console.log('Nullam')",
+            "console.log('eleifend')",
+            "console.log('metus')"
+          ],
+          "PSC CMO": [
+            "console.log('a')",
+            "console.log('nulla')",
+            "console.log('bibendum,')",
+            "console.log('non')"
+          ],
+          "Approval menu from manager": [
+            "console.log('hendrerit')",
+            "console.log('lectus')",
+            "console.log('blandit.')",
+            "console.log('Etiam')"
+          ],
+          "Permit application declined": [
+            "console.log('facilisis')",
+            "console.log('eget')",
+            "console.log('nisl')",
+            "console.log('et')"
+          ],
+          "Permit application withdrawn by client": [
+            "console.log('pretium.')",
+            "console.log('Ut')",
+            "console.log('porta')",
+            "console.log('nulla')"
+          ],
+          "Permit replacement": [
+            "console.log('massa,')",
+            "console.log('at')",
+            "console.log('consequat')",
+            "console.log('orci')"
+          ],
+          "Permit version update": [
+            "console.log('dignissim')",
+            "console.log('eu.')",
+            "console.log('Etiam')",
+            "console.log('dictum')"
+          ]
+        },
+        "Encroachment Other": {
+          "No Status": [
+            "console.log('nisi')",
+            "console.log('id')",
+            "console.log('sodales')",
+            "console.log('faucibus.')"
+          ],
+          "Permit Application On Hold": [
+            "console.log('Vestibulum')",
+            "console.log('at')",
+            "console.log('magna')",
+            "console.log('imperdiet,')"
+          ],
+          "Permit Approved (Pending Payment)": [
+            "console.log('bibendum')",
+            "console.log('nisi')",
+            "console.log('eget,')",
+            "console.log('pellentesque')"
+          ],
+          "No Permit Required": [
+            "console.log('odio.')",
+            "console.log('Suspendisse')",
+            "console.log('potenti.')",
+            "console.log('Proin')"
+          ],
+          "Permit Canceled": [
+            "console.log('vehicula,')",
+            "console.log('arcu')",
+            "console.log('et')",
+            "console.log('tincidunt')"
+          ],
+          "Post permit issuance": [
+            "console.log('consectetur,')",
+            "console.log('nulla')",
+            "console.log('magna')",
+            "console.log('ornare')"
+          ],
+          "Pending payment": [
+            "console.log('mauris,')",
+            "console.log('vel')",
+            "console.log('lobortis')",
+            "console.log('lectus')"
+          ],
+          "Permit Expired": [
+            "console.log('nisi')",
+            "console.log('non')",
+            "console.log('sem.')",
+            "console.log('Aliquam')"
+          ],
+          "Permit Issued": [
+            "console.log('vitae')",
+            "console.log('nisi')",
+            "console.log('eget')",
+            "console.log('urna')"
+          ],
+          "PSC CMO": [
+            "console.log('varius')",
+            "console.log('scelerisque')",
+            "console.log('a')",
+            "console.log('a')"
+          ],
+          "Approval menu from manager": [
+            "console.log('tortor.')",
+            "console.log('Maecenas')",
+            "console.log('faucibus')",
+            "console.log('volutpat')"
+          ],
+          "Permit application declined": [
+            "console.log('risus,')",
+            "console.log('eget')",
+            "console.log('hendrerit')",
+            "console.log('enim')"
+          ],
+          "Permit application withdrawn by client": [
+            "console.log('facilisis')",
+            "console.log('quis.')",
+            "console.log('Etiam')",
+            "console.log('vel')"
+          ],
+          "Permit replacement": [
+            "console.log('eleifend')",
+            "console.log('nunc,')",
+            "console.log('semper')",
+            "console.log('bibendum')"
+          ],
+          "Permit version update": [
+            "console.log('orci.')",
+            "console.log('Phasellus')",
+            "console.log('posuere')",
+            "console.log('lacus')"
+          ]
+        }
+      },
+      "LDR": {
+        "Site Specific": {
+          "No Status": [
+            "console.log('ut')",
+            "console.log('ligula')",
+            "console.log('sagittis')",
+            "console.log('varius.')"
+          ],
+          "LDR Review processes": [
+            "console.log('In')",
+            "console.log('metus')",
+            "console.log('sem,')",
+            "console.log('ornare')"
+          ],
+          "Initial review complete": [
+            "console.log('a')",
+            "console.log('dapibus')",
+            "console.log('posuere,')",
+            "console.log('malesuada')"
+          ],
+          "Initial review complete / final comments": [
+            "console.log('non')",
+            "console.log('mauris.')",
+            "console.log('Aliquam')",
+            "console.log('posuere')"
+          ],
+          "Interim correspondence": [
+            "console.log('lacinia')",
+            "console.log('felis')",
+            "console.log('id')",
+            "console.log('ullamcorper.')"
+          ],
+          "No LDR required": [
+            "console.log('Aliquam')",
+            "console.log('pretium')",
+            "console.log('odio')",
+            "console.log('in')"
+          ],
+          "Withdraw": [
+            "console.log('orci')",
+            "console.log('interdum,')",
+            "console.log('egestas')",
+            "console.log('dignissim')"
+          ],
+          "Final correspondence": [
+            "console.log('purus')",
+            "console.log('tristique.')",
+            "console.log('Aliquam')",
+            "console.log('efficitur')"
+          ],
+          "Clarification": [
+            "console.log('sit')",
+            "console.log('amet')",
+            "console.log('dolor')",
+            "console.log('vitae')"
+          ]
+        },
+        "Non-Site Specific": {
+          "No Status": [
+            "console.log('imperdiet.')",
+            "console.log('Donec')",
+            "console.log('diam')",
+            "console.log('tortor,')"
+          ],
+          "LDR Review processes": [
+            "console.log('interdum')",
+            "console.log('vel')",
+            "console.log('ligula')",
+            "console.log('volutpat,')"
+          ],
+          "Initial review complete": [
+            "console.log('suscipit')",
+            "console.log('aliquam')",
+            "console.log('orci.')",
+            "console.log('Nunc')"
+          ],
+          "Initial review complete / final comments": [
+            "console.log('placerat')",
+            "console.log('tristique')",
+            "console.log('finibus.')",
+            "console.log('Sed')"
+          ],
+          "Interim correspondence": [
+            "console.log('nec')",
+            "console.log('diam')",
+            "console.log('rhoncus,')",
+            "console.log('ultrices')"
+          ],
+          "No LDR required": [
+            "console.log('ligula')",
+            "console.log('facilisis,')",
+            "console.log('aliquam')",
+            "console.log('lorem.')"
+          ],
+          "Withdraw": [
+            "console.log('Praesent')",
+            "console.log('ullamcorper')",
+            "console.log('tellus')",
+            "console.log('vitae')"
+          ],
+          "Final correspondence": [
+            "console.log('aliquam')",
+            "console.log('dictum.')",
+            "console.log('Nulla')",
+            "console.log('facilisi.')"
+          ],
+          "Clarification": [
+            "console.log('Etiam')",
+            "console.log('mi')",
+            "console.log('sem,')",
+            "console.log('semper')"
+          ]
+        }
+      },
+      "Pre Consultation": {
+        "N/A": {
+          "No Status": [
+            "console.log('in')",
+            "console.log('imperdiet')",
+            "console.log('quis,')",
+            "console.log('molestie')"
+          ]
+        }
+      },
+      "General Inquiry": {
+        "N/A": {
+          "No Status": [
+            "console.log('nec')",
+            "console.log('risus.')",
+            "console.log('Quisque')",
+            "console.log('posuere')"
+          ]
+        }
+      }
+    }
+  }
+}
