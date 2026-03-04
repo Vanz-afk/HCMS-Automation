@@ -8,6 +8,7 @@
 //=================================================================
 
 const http = require('http') //Node's built in HTTP module, no need to install anything extra
+const recipeTree = require('./tree.json'); //Load the recipe tree
 
 //===================================================================
 /*
@@ -117,7 +118,11 @@ const server = http.createServer((req, res) => {
           for (let j = 0; j < record.Amount; j++) {
             //TODO: Execute the script
             send(`Creating file ${j + 1} of ${record.Amount}: ${record.Type} - ${record.SubType}`)
-            await sleep(500)
+
+            //For each line in the recipe, execute it
+            for (let z = 0; z < localReceipe.length; z++) {
+                eval(localReceipe[z]);
+            }
 
             send(`Done creating file ${j + 1}`)
             await sleep(200)
@@ -146,4 +151,5 @@ const PORT = 3001
 server.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`)
   console.log('Waiting for submissions...')
+
 })
