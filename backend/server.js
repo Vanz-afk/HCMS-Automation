@@ -9,6 +9,9 @@
 
 const http = require('http') //Node's built in HTTP module, no need to install anything extra
 const recipeTree = require('./tree.json'); //Load the recipe tree
+function getReceipe(record){
+  return recipeTree["root"][record.Site][record.Type][record.SubType][record.Status];
+}
 
 //===================================================================
 /*
@@ -113,6 +116,7 @@ const server = http.createServer((req, res) => {
           send(`Processing record ${i + 1} of ${records.length}: ${record.Type} - ${record.SubType}`)
           await sleep(500)
           //TODO: For each record, grab its "recipe" from the datastructure and get it ready for execution
+          var localReceipe = getReceipe(record);
           //TODO: Use the "recipe" to construct a playwright script
 
           for (let j = 0; j < record.Amount; j++) {
@@ -153,3 +157,4 @@ server.listen(PORT, () => {
   console.log('Waiting for submissions...')
 
 })
+
