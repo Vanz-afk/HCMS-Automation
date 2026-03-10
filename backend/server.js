@@ -1,3 +1,5 @@
+// Written by Jackson Rawes, 2026-02-20
+
 //=================================================================
 //server.js — The backend HTTP server
 //All this does is sit and wait for requests from react
@@ -9,9 +11,8 @@
 
 const http = require('http') //Node's built in HTTP module, no need to install anything extra
 const recipeTree = require('./tree.json'); //Load the recipe tree
-function getReceipe(record){
-  return recipeTree["root"][record.Site][record.Type][record.SubType][record.Status];
-}
+const { lookupRecipe } = require('./lookupRecipe') //Function to look up the recipe for a given record
+const { runRecipe } = require('./runRecipe') //Function to run a given recipe with a given record
 
 //===================================================================
 /*
@@ -114,23 +115,30 @@ const server = http.createServer((req, res) => {
           const record = records[i]
 
           send(`Processing record ${i + 1} of ${records.length}: ${record.Type} - ${record.SubType}`)
-          await sleep(500)
-          //TODO: For each record, grab its "recipe" from the datastructure and get it ready for execution
-          var localReceipe = getReceipe(record);
-          //TODO: Use the "recipe" to construct a playwright script
-
-          for (let j = 0; j < record.Amount; j++) {
-            //TODO: Execute the script
-            send(`Creating file ${j + 1} of ${record.Amount}: ${record.Type} - ${record.SubType}`)
-
-            //For each line in the recipe, execute it
-            for (let z = 0; z < localReceipe.length; z++) {
-                eval(localReceipe[z]);
-            }
-
-            send(`Done creating file ${j + 1}`)
-            await sleep(200)
+          
+          //STEP 1: Walk the tree and find the recipe for this record
+          const localRecipe = lookupRecipe(record)
+          if (!localRecipe) { //safeguard in case we can't find a recipe for this record, we don't want to just crash and burn, we'll just skip it and move on to the next one
+            send(`No recipe found for record ${i + 1}, skipping...`)
+            continue //go next if we can't find it
           }
+
+          //STEP 2: Run the recipe for however many times specified in record.Amount
+          for(let j=0; j < record.Amount; j++) {
+            try{
+              // BUG FIX: was missing `await` — runRecipe is an async function that launches a browser
+              // and runs Playwright automation. Without await, Node fires it off and immediately moves
+              // to the next iteration of the loop, running all files simultaneously instead of one
+              // at a time. The catch block also never worked because you can't catch a rejected
+              // Promise without awaiting it first.
+              await runRecipe(localRecipe, record, send)
+            }
+            catch(err) {
+              send(`Error processing record ${i + 1}, file ${j + 1}: ${err.message}`)
+              continue //If there's an error in the recipe, skip to the next one (we don't want one error to crash the whole server)
+            }
+          }
+
         }
 
         send('All records processed!')
@@ -157,4 +165,3 @@ server.listen(PORT, () => {
   console.log('Waiting for submissions...')
 
 })
-
