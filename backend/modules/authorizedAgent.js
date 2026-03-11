@@ -8,7 +8,7 @@
 
 // TODO: Actually implement the if statement for public vs employee
 
-module.exports = async function authorizedAgent(page, record) { 
+module.exports = async function authorizedAgent(page, record, email) { 
     // I'm an individual
     await page.locator('#OrganizationIndicatorNo').click();
 
@@ -45,4 +45,5 @@ module.exports = async function authorizedAgent(page, record) {
     //await page.locator('#TenantRole_LocationAddress_PhysicalAddress_CivicNumber').fill('42');
     await page.getByRole('button', { name: 'Next' }).click();
 }
+
 
