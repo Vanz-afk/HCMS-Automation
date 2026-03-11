@@ -19,7 +19,7 @@ module.exports = async function authorizedAgent(page, record) {
     await page.locator('#AgentRole_ContactInfo_ContactIndividual_LastName').fill('Inconspicuous');
 
     //Business Number
-    // await page.getByRole('checkbox', { name: 'TenantRole.ContactInfo.IsUnknownBusinessNumberConfirmed' }).click();
+    await page.getByRole('checkbox', { name: 'I declare I do not' }).check();
 
     //Telephone number
     await page.locator('#AgentRole_ContactInfo_TelephoneNumber_AreaCode').fill('666');
@@ -45,3 +45,4 @@ module.exports = async function authorizedAgent(page, record) {
     //await page.locator('#TenantRole_LocationAddress_PhysicalAddress_CivicNumber').fill('42');
     await page.getByRole('button', { name: 'Next' }).click();
 }
+
