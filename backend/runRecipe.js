@@ -35,7 +35,7 @@ require('dotenv/config') // for .env credentials (EMAIL, PASSWORD, etc.)...remem
 // That means recipe, record, and sendUpdate were undefined when the file was first require()'d,
 // and `await` was being used outside an async function which is a syntax error in older Node versions.
 // Everything below is now correctly wrapped inside `async function runRecipe(...)`.
-async function runRecipe(recipe, record, sendUpdate) {
+async function runRecipe(recipe, record, sendUpdate, EMAIL, PASSWORD) {
 
     sendUpdate(`Loading ${recipe.length} modules: [${recipe.join(', ')}]`) //Send an event to the frontend to update the terminal
 
@@ -60,7 +60,7 @@ async function runRecipe(recipe, record, sendUpdate) {
         let lastResult = null //This will hold the result of the last module, which we can pass to the next module in the recipe if needed (some modules might need info from previous modules, like an application number or something)
         for (const {name, fn} of moduleFunctions) {
             sendUpdate(`Running module: ${name}...`) //Send an event to the frontend to update the terminal
-            lastResult = await fn(page, record, lastResult) //Run the module function, passing in the page, record, and lastResult (if needed)
+            lastResult = await fn(page, record, lastResult, EMAIL, PASSWORD) //Run the module function, passing in the page, record, and lastResult (if needed), aswell as the Email (if needed) and Password (if needed)
             sendUpdate(`Module ${name} completed.`) //Confirmation message
         }
         return lastResult //Return the last result (e.g. application number from grabAppNumber.js) back up to server.js
