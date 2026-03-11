@@ -51,7 +51,8 @@ async function runRecipe(recipe, record, sendUpdate, EMAIL, PASSWORD) {
 
     //Headless means don't pull up a visual browser window...abstraction is great :)
     //Change true > false if you want to see the browser in action (not recommended for production since it uses more resources, but feel free to mess around :) )
-    const browser = await chromium.launch({ channel: 'chrome', headless: true })
+    //const executablePath = chromePaths.find(p => fs.existsSync(p))
+    const browser = await chromium.launch({ headless: false })
     const page = await browser.newPage()
     page.setDefaultTimeout(180000)
 
