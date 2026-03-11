@@ -14,6 +14,10 @@ const recipeTree = require('./tree.json'); //Load the recipe tree
 const { lookupRecipe } = require('./lookupRecipe') //Function to look up the recipe for a given record
 const { runRecipe } = require('./runRecipe') //Function to run a given recipe with a given record
 
+// Load environment variables
+const EMAIL = process.env.TEST_EMAIL;
+const PASSWORD = process.env.TEST_PASSWORD;
+
 //===================================================================
 /*
 Lecture time!
@@ -131,7 +135,7 @@ const server = http.createServer((req, res) => {
               // to the next iteration of the loop, running all files simultaneously instead of one
               // at a time. The catch block also never worked because you can't catch a rejected
               // Promise without awaiting it first.
-              await runRecipe(localRecipe, record, send)
+              await runRecipe(localRecipe, record, send, EMAIL, PASSWORD)
             }
             catch(err) {
               send(`Error processing record ${i + 1}, file ${j + 1}: ${err.message}`)
