@@ -8,7 +8,7 @@
 // TODO: add the rest of the permits lol
 
 module.exports = async function employeeRadioButtons(page, record) {
-  if (record.Type == "Sign") {
+  if (record.SubType == "Sign") {
     //Radio button combinations to get a Sign permit
     await page.locator('#partAY').click(); // Project Info
     await page.locator('#partBY').click(); // Work Location
@@ -24,3 +24,4 @@ module.exports = async function employeeRadioButtons(page, record) {
 
   await page.getByRole('button', { name: 'Next' }).click();
 }
+
