@@ -17,7 +17,7 @@ module.exports = async function tenant(page, record) {
     await page.locator('#TenantRole_ContactInfo_ContactIndividual_LastName').fill('Certifiable');
 
     //Business Number
-    // await page.getByRole('checkbox', { name: 'TenantRole.ContactInfo.IsUnknownBusinessNumberConfirmed' }).check();
+    await page.getByRole('checkbox', { name: 'I declare I do not' }).check();
 
     //Telephone number
     await page.locator('#TenantRole_ContactInfo_TelephoneNumber_AreaCode').fill('112');
@@ -41,3 +41,4 @@ module.exports = async function tenant(page, record) {
     // await page.locator('#RegisteredPropertyOwner_LocationAddress_PhysicalAddress_CivicNumber').fill('42');
     await page.getByRole('button', { name: 'Next' }).click();
 }
+
