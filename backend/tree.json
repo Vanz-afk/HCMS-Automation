@@ -694,10 +694,15 @@
       "Permit": {
         "BLU": {
           "No Status": [
-            "console.log('tincidunt')",
-            "console.log('sit')",
-            "console.log('amet')",
-            "console.log('quam.')"
+            "employeeLoadSite",
+            "employeeRadioButtons",
+            "workLocation",
+            "registeredPropertyOwner",
+            "tenant",
+            "authorizedAgent",
+            "signsOnPrivateProperty",
+            "submit",
+            "grabAppNumber"
           ],
           "Permit Application On Hold": [
             "console.log('Nulla')",
@@ -1382,3 +1387,4 @@
     }
   }
 }
+
