@@ -16,6 +16,9 @@ module.exports = async function registeredPropertyOwner(page, record) {
     await page.locator('#RegisteredPropertyOwner_ContactInfo_ContactIndividual_GivenName').fill('Robot');
     await page.locator('#RegisteredPropertyOwner_ContactInfo_ContactIndividual_LastName').fill('NotA');
 
+    //Business Number
+    await page.getByRole('checkbox', { name: 'I declare I do not' }).check();
+    
     //Telephone number
     await page.locator('#RegisteredPropertyOwner_ContactInfo_TelephoneNumber_AreaCode').fill('112');
     await page.locator('#RegisteredPropertyOwner_ContactInfo_TelephoneNumber_LocalNumberWithHyphen').fill('3456789');
@@ -38,3 +41,4 @@ module.exports = async function registeredPropertyOwner(page, record) {
     await page.locator('#RegisteredPropertyOwner_LocationAddress_PhysicalAddress_CivicNumber').fill('42');
     await page.getByRole('button', { name: 'Next' }).click();
 }
+
