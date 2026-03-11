@@ -694,15 +694,10 @@
       "Permit": {
         "BLU": {
           "No Status": [
-            "employeeLoadSite",
-            "employeeRadioButtons",
-            "workLocation",
-            "registeredPropertyOwner",
-            "tenant",
-            "authorizedAgent",
-            "signsOnPrivateProperty",
-            "submit",
-            "grabAppNumber"
+            "console.log('felis')",
+            "console.log('laoreet.')",
+            "console.log('Vestibulum')",
+            "console.log('iaculis')"
           ],
           "Permit Application On Hold": [
             "console.log('Nulla')",
@@ -791,10 +786,15 @@
         },
         "Sign": {
           "No Status": [
-            "console.log('felis')",
-            "console.log('laoreet.')",
-            "console.log('Vestibulum')",
-            "console.log('iaculis')"
+            "employeeLoadSite",
+            "employeeRadioButtons",
+            "workLocation",
+            "registeredPropertyOwner",
+            "tenant",
+            "authorizedAgent",
+            "signsOnPrivateProperty",
+            "submit",
+            "grabAppNumber"
           ],
           "Permit Application On Hold": [
             "console.log('condimentum')",
@@ -1387,4 +1387,5 @@
     }
   }
 }
+
 
