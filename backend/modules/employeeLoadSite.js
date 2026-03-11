@@ -5,7 +5,7 @@
 
 // SHARED MODULE: this is the first module in every Employee-Side recipe
 
-module.exports = async function employeeLoadSite(page, record) {
+module.exports = async function employeeLoadSite(page, record, email, password) {
   // Load page
   await page.goto('https://intra.stage.hcms.mto.gov.on.ca/');
   // Wait for it to finish
@@ -39,3 +39,4 @@ module.exports = async function employeeLoadSite(page, record) {
   await page.locator('#CoverPage_DateReceived').fill(today);
   await page.locator('#CoverPage_DateAcknowledged').fill(today);
 }
+
