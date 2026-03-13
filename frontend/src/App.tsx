@@ -1,10 +1,12 @@
 // CSS styles for this component
 import './App.css'
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
-import { FileText, Loader2, Plus, Minus, Trash2, Terminal } from "lucide-react"
-import { decode } from 'punycode'
+import { FileText, Loader2, Plus, Minus, Trash2, Terminal, Users } from "lucide-react"
+//import { decode } from 'punycode'
+import { ContactModal } from '@/components/ContactModal'
+import { ApplicationContactModal } from '@/components/ApplicationContactModal'
 
 // ============================================================================
 // TYPE DEFINITIONS
@@ -83,6 +85,9 @@ function App() {
   const [quantity, setQuantity] = useState(1)
   const [queue, setQueue] = useState<QueueItem[]>([])
   const [isLoading, setIsLoading] = useState(false)
+  const [isContactModalOpen, setIsContactModalOpen] = useState(false)
+  const [showApplicationContactModal, setShowApplicationContactModal] = useState(false)
+  const [isApplicationReady, setIsApplicationReady] = useState(false)
 
   // terminalLines holds everything printed to the in-app terminal panel
   // Each entry is a string like "[INFO] Connected" or "[ERROR] Failed"
@@ -90,6 +95,32 @@ function App() {
     "[SYSTEM] Permit Management System ready.",
     "[SYSTEM] Waiting for queue submission..."
   ])
+
+  // ============================================================================
+  // CHECK APPLICATION CONTACT ON MOUNT
+  // ============================================================================
+  useEffect(() => {
+    const checkApplicationContact = async () => {
+      try {
+        const response = await fetch("/api/check-application-contact")
+        if (!response.ok) {
+          // Application contact doesn't exist, show modal
+          setShowApplicationContactModal(true)
+          setIsApplicationReady(false)
+          return
+        }
+        // Application contact exists, proceed normally
+        setIsApplicationReady(true)
+      } catch (err) {
+        console.error("Error checking application contact:", err)
+        // On error, show modal to be safe
+        setShowApplicationContactModal(true)
+        setIsApplicationReady(false)
+      }
+    }
+
+    checkApplicationContact()
+  }, [])
 
   // ============================================================================
   // TERMINAL HELPER
@@ -297,27 +328,48 @@ function App() {
   // This is just the JSX layout of the app — a lot of Tailwind CSS classes for styling. Backend logic ends here so don't bother looking past here
   // ============================================================================
   return (
-    // Full viewport width and height, two-column layout: left = form, right = terminal
-    <div className="h-screen w-screen flex overflow-hidden bg-slate-900">
+    <>
+      {/* Application Contact Modal - blocks app until saved */}
+      <ApplicationContactModal
+        isOpen={showApplicationContactModal}
+        onSaveSuccess={() => {
+          setShowApplicationContactModal(false)
+          setIsApplicationReady(true)
+        }}
+      />
 
-      {/* ====== LEFT PANEL: Form (scrollable) ====== */}
-      <div className="flex flex-col flex-1 overflow-hidden">
+      {/* Main App - only show if application contact is set up */}
+      {isApplicationReady && (
+        // Full viewport width and height, two-column layout: left = form, right = terminal
+        <div className="h-screen w-screen flex overflow-hidden bg-slate-900">
 
-        {/* Header */}
-        <header className="flex-none bg-slate-800 border-b border-slate-700 shadow-xl px-8 py-5">
-          <div className="flex items-center gap-4">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center shadow-lg">
-              <FileText className="w-6 h-6 text-slate-100" />
-            </div>
-            <div>
-              <h1 className="text-2xl font-bold text-slate-100">Permit Management System</h1>
-              <p className="text-slate-400 text-sm">Streamline your permit workflow</p>
-            </div>
-          </div>
-        </header>
+          {/* ====== LEFT PANEL: Form (scrollable) ====== */}
+          <div className="flex flex-col flex-1 overflow-hidden">
 
-        {/* Scrollable form content */}
-        <div className="flex-1 overflow-y-auto px-8 py-6 space-y-6">
+            {/* Header */}
+            <header className="flex-none bg-slate-800 border-b border-slate-700 shadow-xl px-8 py-5">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-4">
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center shadow-lg">
+                    <FileText className="w-6 h-6 text-slate-100" />
+                  </div>
+                  <div>
+                    <h1 className="text-2xl font-bold text-slate-100">Permit Management System</h1>
+                    <p className="text-slate-400 text-sm">Streamline your permit workflow</p>
+                  </div>
+                </div>
+                <Button
+                  onClick={() => setIsContactModalOpen(true)}
+                  className="bg-blue-600 hover:bg-blue-700 text-white gap-2"
+                >
+                  <Users className="w-4 h-4" />
+                  Contact Info
+                </Button>
+              </div>
+            </header>
+
+            {/* Scrollable form content */}
+            <div className="flex-1 overflow-y-auto px-8 py-6 space-y-6">
 
           {/* ====== STEP 1: CREATION METHOD ====== */}
           <section className="bg-slate-800 rounded-xl border border-slate-700 p-6 shadow-xl">
@@ -576,7 +628,15 @@ function App() {
         .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(59,130,246,0.5); border-radius: 3px; }
         .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(59,130,246,0.7); }
       `}</style>
-    </div>
+
+      {/* Contact Modal */}
+      <ContactModal
+        isOpen={isContactModalOpen}
+        onClose={() => setIsContactModalOpen(false)}
+      />
+      </div>
+      )}
+    </>
   )
 }
 

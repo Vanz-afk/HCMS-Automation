@@ -1,3 +1,5 @@
+// Written by Jackson Rawes, 2026-02-20
+
 //=================================================================
 //server.js — The backend HTTP server
 //All this does is sit and wait for requests from react
@@ -8,10 +10,15 @@
 //=================================================================
 
 const http = require('http') //Node's built in HTTP module, no need to install anything extra
+const fs = require('fs') //File system module
+const path = require('path') //Path module for file operations
 const recipeTree = require('./tree.json'); //Load the recipe tree
-function getReceipe(record){
-  return recipeTree["root"][record.Site][record.Type][record.SubType][record.Status];
-}
+const { lookupRecipe } = require('./lookupRecipe') //Function to look up the recipe for a given record
+const { runRecipe } = require('./runRecipe') //Function to run a given recipe with a given record
+
+// Load environment variables
+const EMAIL = process.env.TEST_EMAIL;
+const PASSWORD = process.env.TEST_PASSWORD;
 
 //===================================================================
 /*
@@ -53,12 +60,162 @@ const server = http.createServer((req, res) => {
   }
 
   //===================================================================
+  // CHECK IF APPLICATION CONTACT EXISTS
+  //===================================================================
+  if (req.method === 'GET' && req.url === '/api/check-application-contact') {
+    try {
+      const envPath = path.join(__dirname, '.env')
+      
+      if (!fs.existsSync(envPath)) {
+        res.writeHead(404)
+        res.end('Application contact not configured')
+        return
+      }
+
+      const envContent = fs.readFileSync(envPath, 'utf8')
+      const hasTestEmail = envContent.includes('TEST_EMAIL=') && envContent.split('TEST_EMAIL=')[1].split('\n')[0].trim()
+      const hasTestPassword = envContent.includes('TEST_PASSWORD=') && envContent.split('TEST_PASSWORD=')[1].split('\n')[0].trim()
+      const hasTestFirstName = envContent.includes('TEST_FIRST_NAME=') && envContent.split('TEST_FIRST_NAME=')[1].split('\n')[0].trim()
+      const hasTestLastName = envContent.includes('TEST_LAST_NAME=') && envContent.split('TEST_LAST_NAME=')[1].split('\n')[0].trim()
+
+      if (hasTestEmail && hasTestPassword && hasTestFirstName && hasTestLastName) {
+        res.writeHead(200, { 'Content-Type': 'application/json' })
+        res.end(JSON.stringify({ exists: true }))
+      } else {
+        res.writeHead(404)
+        res.end('Application contact not configured')
+      }
+    } catch(err) {
+      res.writeHead(500)
+      res.end(`Error checking application contact: ${err.message}`)
+    }
+    return
+  }
+
+  //===================================================================
+  // SAVE APPLICATION CONTACT
+  //===================================================================
+  if (req.method === 'POST' && req.url === '/api/save-application-contact') {
+    let body = []
+    req.on('data', chunk => body.push(chunk))
+
+    req.on('end', () => {
+      let contactData
+      try {
+        contactData = JSON.parse(Buffer.concat(body).toString())
+      } catch(err) {
+        res.writeHead(400)
+        res.end('Invalid JSON')
+        return
+      }
+
+      const { firstName, lastName, email, password } = contactData
+
+      if (!firstName || !lastName || !email || !password) {
+        res.writeHead(400)
+        res.end('Missing required fields: firstName, lastName, email, password')
+        return
+      }
+
+      try {
+        const envPath = path.join(__dirname, '.env')
+        
+        let envContent = ''
+        if (fs.existsSync(envPath)) {
+          envContent = fs.readFileSync(envPath, 'utf8')
+        }
+
+        const lines = envContent.split('\n')
+        const updatedLines = lines.filter(line => {
+          const key = line.split('=')[0]
+          return !key.startsWith('TEST_FIRST_NAME') &&
+                 !key.startsWith('TEST_LAST_NAME') &&
+                 !key.startsWith('TEST_EMAIL') &&
+                 !key.startsWith('TEST_PASSWORD')
+        })
+
+        updatedLines.push(`TEST_FIRST_NAME=${firstName}`)
+        updatedLines.push(`TEST_LAST_NAME=${lastName}`)
+        updatedLines.push(`TEST_EMAIL=${email}`)
+        updatedLines.push(`TEST_PASSWORD=${password}`)
+
+        fs.writeFileSync(envPath, updatedLines.join('\n'), 'utf8')
+
+        res.writeHead(200, { 'Content-Type': 'application/json' })
+        res.end(JSON.stringify({ success: true, message: 'Application contact saved successfully.' }))
+      } catch(err) {
+        res.writeHead(500)
+        res.end(`Error updating .env file: ${err.message}`)
+      }
+    })
+
+    return
+  }
+
+  //===================================================================
   //GOD DOES THIS GUY EVER SHUT UP?
   //Nope :)
   //Anyway, we don't want to deal with POSTing to the server then later GETing events back 
   //(Remember the server is going to send live updates to the frontend using Server-Sent Events, so we don't need to store events in memory or a database or anything like that)
   //The beauty of HTTP is that it doesn't force you to respond in one simple blob (file), you can write more later, then finish!
   //===================================================================
+
+  if (req.method === 'POST' && req.url === '/api/save-contact') {
+    let body = []
+    req.on('data', chunk => body.push(chunk))
+
+    req.on('end', () => {
+      let contactData
+      try {
+        contactData = JSON.parse(Buffer.concat(body).toString())
+      } catch(err) {
+        res.writeHead(400)
+        res.end('Invalid JSON')
+        return
+      }
+
+      const { role, firstName, lastName, email } = contactData
+
+      if (!role || !firstName || !lastName || !email) {
+        res.writeHead(400)
+        res.end('Missing required fields: role, firstName, lastName, email')
+        return
+      }
+
+      try {
+        const envPath = path.join(__dirname, '.env')
+        
+        let envContent = ''
+        if (fs.existsSync(envPath)) {
+          envContent = fs.readFileSync(envPath, 'utf8')
+        }
+
+        const rolePrefix = role === 'RPO' ? 'RPO' : role === 'Tenant' ? 'TENANT' : 'AGENT'
+        
+        const lines = envContent.split('\n')
+        const updatedLines = lines.filter(line => {
+          const key = line.split('=')[0]
+          return !key.startsWith(`${rolePrefix}_FIRST_NAME`) &&
+                 !key.startsWith(`${rolePrefix}_LAST_NAME`) &&
+                 !key.startsWith(`${rolePrefix}_EMAIL`)
+        })
+
+        updatedLines.push(`${rolePrefix}_FIRST_NAME=${firstName}`)
+        updatedLines.push(`${rolePrefix}_LAST_NAME=${lastName}`)
+        updatedLines.push(`${rolePrefix}_EMAIL=${email}`)
+
+        fs.writeFileSync(envPath, updatedLines.join('\n'), 'utf8')
+
+        res.writeHead(200, { 'Content-Type': 'application/json' })
+        res.end(JSON.stringify({ success: true, message: `Contact information for ${role} saved successfully.` }))
+      } catch(err) {
+        res.writeHead(500)
+        res.end(`Error updating .env file: ${err.message}`)
+      }
+    })
+
+    return
+  }
 
   if (req.method === 'POST' && req.url === '/api/process') {
 
@@ -114,23 +271,30 @@ const server = http.createServer((req, res) => {
           const record = records[i]
 
           send(`Processing record ${i + 1} of ${records.length}: ${record.Type} - ${record.SubType}`)
-          await sleep(500)
-          //TODO: For each record, grab its "recipe" from the datastructure and get it ready for execution
-          var localReceipe = getReceipe(record);
-          //TODO: Use the "recipe" to construct a playwright script
-
-          for (let j = 0; j < record.Amount; j++) {
-            //TODO: Execute the script
-            send(`Creating file ${j + 1} of ${record.Amount}: ${record.Type} - ${record.SubType}`)
-
-            //For each line in the recipe, execute it
-            for (let z = 0; z < localReceipe.length; z++) {
-                eval(localReceipe[z]);
-            }
-
-            send(`Done creating file ${j + 1}`)
-            await sleep(200)
+          
+          //STEP 1: Walk the tree and find the recipe for this record
+          const localRecipe = lookupRecipe(record)
+          if (!localRecipe) { //safeguard in case we can't find a recipe for this record, we don't want to just crash and burn, we'll just skip it and move on to the next one
+            send(`No recipe found for record ${i + 1}, skipping...`)
+            continue //go next if we can't find it
           }
+
+          //STEP 2: Run the recipe for however many times specified in record.Amount
+          for(let j=0; j < record.Amount; j++) {
+            try{
+              // BUG FIX: was missing `await` — runRecipe is an async function that launches a browser
+              // and runs Playwright automation. Without await, Node fires it off and immediately moves
+              // to the next iteration of the loop, running all files simultaneously instead of one
+              // at a time. The catch block also never worked because you can't catch a rejected
+              // Promise without awaiting it first.
+              await runRecipe(localRecipe, record, send, EMAIL, PASSWORD)
+            }
+            catch(err) {
+              send(`Error processing record ${i + 1}, file ${j + 1}: ${err.message}`)
+              continue //If there's an error in the recipe, skip to the next one (we don't want one error to crash the whole server)
+            }
+          }
+
         }
 
         send('All records processed!')
@@ -157,4 +321,3 @@ server.listen(PORT, () => {
   console.log('Waiting for submissions...')
 
 })
-
