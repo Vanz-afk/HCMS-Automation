@@ -175,21 +175,12 @@ function App() {
         }
         const status = await response.json()
         setContactStatus(status)
-<<<<<<< Updated upstream
-        
-        if (status.test) {
-          // Test contact exists, proceed normally
-          setIsApplicationReady(true)
-        } else {
-          // Test contact doesn't exist, show modal
-=======
 
         if (status.test) {
           // Submitter exists — app is ready to use
           setIsApplicationReady(true)
         } else {
           // Submitter not configured — block with modal
->>>>>>> Stashed changes
           setShowApplicationContactModal(true)
           setIsApplicationReady(false)
         }
@@ -535,11 +526,8 @@ const effectiveRpoRelation: RPORelation | null =
         onSaveSuccess={() => {
           setShowApplicationContactModal(false)
           setIsApplicationReady(true)
-<<<<<<< Updated upstream
-=======
           // Mark test contact as ready in local state so the rest of the app
           // reflects reality without needing to re-fetch the endpoint
->>>>>>> Stashed changes
           setContactStatus(prev => ({ ...prev, test: true }))
         }}
       />
@@ -1005,12 +993,9 @@ const effectiveRpoRelation: RPORelation | null =
         isOpen={isContactModalOpen}
         onClose={() => setIsContactModalOpen(false)}
         onSaveSuccess={async () => {
-<<<<<<< Updated upstream
           // Reload contact status after saving
-=======
           // When the user saves a contact in the modal, re-fetch status so
           // Step 4 buttons immediately unlock without a page refresh
->>>>>>> Stashed changes
           try {
             const response = await fetch("/api/contact-status")
             if (response.ok) {
