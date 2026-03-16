@@ -149,14 +149,6 @@ function App() {
     authAgentRelation: null
   })
 
-  //
-  const [contactStatus, setContactStatus] = useState<ContactStatus>({
-    agent: false,
-    rpo: false,
-    tenant: false,
-    test: false
-  })
-
   // terminalLines holds everything printed to the in-app terminal panel
   // Each entry is a string like "[INFO] Connected" or "[ERROR] Failed"
   const [terminalLines, setTerminalLines] = useState<string[]>([
