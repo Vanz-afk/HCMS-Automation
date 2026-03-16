@@ -14,9 +14,10 @@ interface ContactFormData {
 interface ContactModalProps {
   isOpen: boolean
   onClose: () => void
+  onSaveSuccess?: () => void
 }
 
-export function ContactModal({ isOpen, onClose }: ContactModalProps) {
+export function ContactModal({ isOpen, onClose, onSaveSuccess }: ContactModalProps) {
   const [selectedRole, setSelectedRole] = useState<ContactRole>("RPO")
   const [formData, setFormData] = useState<ContactFormData>({
     firstName: "",
@@ -53,13 +54,20 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
     setMessage(null)
 
     try {
-      const response = await fetch("/api/save-contact", {
+      // Map role names to contact types
+      const typeMap: { [key: string]: string } = {
+        'RPO': 'rpo',
+        'Tenant': 'tenant',
+        'Authorized Agent': 'agent'
+      }
+      const contactType = typeMap[selectedRole]
+
+      const response = await fetch(`/api/contacts/${contactType}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          role: selectedRole,
           firstName: formData.firstName.trim(),
           lastName: formData.lastName.trim(),
           email: formData.email.trim()
@@ -83,6 +91,7 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
       })
 
       setTimeout(() => {
+        onSaveSuccess?.()
         onClose()
       }, 1500)
     } catch (err) {

@@ -42,7 +42,7 @@ export function ApplicationContactModal({ isOpen, onSaveSuccess }: ApplicationCo
     setMessage(null)
 
     try {
-      const response = await fetch("/api/save-application-contact", {
+      const response = await fetch("/api/contacts/test", {
         method: "POST",
         headers: {
           "Content-Type": "application/json"

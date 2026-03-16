@@ -15,6 +15,7 @@ const path = require('path') //Path module for file operations
 const recipeTree = require('./tree.json'); //Load the recipe tree
 const { lookupRecipe } = require('./lookupRecipe') //Function to look up the recipe for a given record
 const { runRecipe } = require('./runRecipe') //Function to run a given recipe with a given record
+const { readContacts, writeContacts, getContactStatus, getContact, saveContact } = require('./contactManager')
 
 // Load environment variables
 const EMAIL = process.env.TEST_EMAIL;
@@ -60,25 +61,72 @@ const server = http.createServer((req, res) => {
   }
 
   //===================================================================
-  // CHECK IF APPLICATION CONTACT EXISTS
+  // GET CONTACT STATUS (replaces check-application-contact)
   //===================================================================
-  if (req.method === 'GET' && req.url === '/api/check-application-contact') {
+  if (req.method === 'GET' && req.url === '/api/contact-status') {
     try {
-      const envPath = path.join(__dirname, '.env')
-      
-      if (!fs.existsSync(envPath)) {
-        res.writeHead(404)
-        res.end('Application contact not configured')
+      const status = getContactStatus()
+      res.writeHead(200, { 'Content-Type': 'application/json' })
+      res.end(JSON.stringify(status))
+    } catch(err) {
+      res.writeHead(500)
+      res.end(`Error getting contact status: ${err.message}`)
+    }
+    return
+  }
+
+  //===================================================================
+  // GET ALL CONTACTS
+  //===================================================================
+  if (req.method === 'GET' && req.url === '/api/contacts') {
+    try {
+      const contacts = readContacts()
+      res.writeHead(200, { 'Content-Type': 'application/json' })
+      res.end(JSON.stringify(contacts))
+    } catch(err) {
+      res.writeHead(500)
+      res.end(`Error getting contacts: ${err.message}`)
+    }
+    return
+  }
+
+  //===================================================================
+  // SAVE/UPDATE CONTACT
+  //===================================================================
+  if (req.method === 'POST' && req.url.startsWith('/api/contacts/')) {
+    const contactType = req.url.replace('/api/contacts/', '')
+    let body = []
+    req.on('data', chunk => body.push(chunk))
+
+    req.on('end', () => {
+      let contactData
+      try {
+        contactData = JSON.parse(Buffer.concat(body).toString())
+      } catch(err) {
+        res.writeHead(400)
+        res.end('Invalid JSON')
         return
       }
 
-      const envContent = fs.readFileSync(envPath, 'utf8')
-      const hasTestEmail = envContent.includes('TEST_EMAIL=') && envContent.split('TEST_EMAIL=')[1].split('\n')[0].trim()
-      const hasTestPassword = envContent.includes('TEST_PASSWORD=') && envContent.split('TEST_PASSWORD=')[1].split('\n')[0].trim()
-      const hasTestFirstName = envContent.includes('TEST_FIRST_NAME=') && envContent.split('TEST_FIRST_NAME=')[1].split('\n')[0].trim()
-      const hasTestLastName = envContent.includes('TEST_LAST_NAME=') && envContent.split('TEST_LAST_NAME=')[1].split('\n')[0].trim()
+      try {
+        const saved = saveContact(contactType, contactData)
+        res.writeHead(200, { 'Content-Type': 'application/json' })
+        res.end(JSON.stringify({ success: true, data: saved }))
+      } catch(err) {
+        res.writeHead(400)
+        res.end(err.message)
+      }
+    })
+    return
+  }
 
-      if (hasTestEmail && hasTestPassword && hasTestFirstName && hasTestLastName) {
+  //===================================================================
+  // DEPRECATED: CHECK IF APPLICATION CONTACT EXISTS (for backward compatibility)
+  //===================================================================
+  if (req.method === 'GET' && req.url === '/api/check-application-contact') {
+    try {
+      const status = getContactStatus()
+      if (status.test) {
         res.writeHead(200, { 'Content-Type': 'application/json' })
         res.end(JSON.stringify({ exists: true }))
       } else {
@@ -93,7 +141,7 @@ const server = http.createServer((req, res) => {
   }
 
   //===================================================================
-  // SAVE APPLICATION CONTACT
+  // DEPRECATED: SAVE APPLICATION CONTACT (for backward compatibility)
   //===================================================================
   if (req.method === 'POST' && req.url === '/api/save-application-contact') {
     let body = []
@@ -109,43 +157,55 @@ const server = http.createServer((req, res) => {
         return
       }
 
-      const { firstName, lastName, email, password } = contactData
-
-      if (!firstName || !lastName || !email || !password) {
+      try {
+        const saved = saveContact('test', contactData)
+        res.writeHead(200, { 'Content-Type': 'application/json' })
+        res.end(JSON.stringify({ success: true, message: 'Application contact saved successfully.' }))
+      } catch(err) {
         res.writeHead(400)
-        res.end('Missing required fields: firstName, lastName, email, password')
+        res.end(err.message)
+      }
+    })
+
+    return
+  }
+
+  //===================================================================
+  // DEPRECATED: SAVE CONTACT (old per-role endpoint)
+  //===================================================================
+  if (req.method === 'POST' && req.url === '/api/save-contact') {
+    let body = []
+    req.on('data', chunk => body.push(chunk))
+
+    req.on('end', () => {
+      let contactData
+      try {
+        contactData = JSON.parse(Buffer.concat(body).toString())
+      } catch(err) {
+        res.writeHead(400)
+        res.end('Invalid JSON')
+        return
+      }
+
+      const { role, firstName, lastName, email } = contactData
+
+      if (!role || !firstName || !lastName || !email) {
+        res.writeHead(400)
+        res.end('Missing required fields: role, firstName, lastName, email')
         return
       }
 
       try {
-        const envPath = path.join(__dirname, '.env')
+        // Map old role names to new contact types
+        const typeMap = { 'RPO': 'rpo', 'Tenant': 'tenant', 'Authorized Agent': 'agent' }
+        const contactType = typeMap[role] || role.toLowerCase()
         
-        let envContent = ''
-        if (fs.existsSync(envPath)) {
-          envContent = fs.readFileSync(envPath, 'utf8')
-        }
-
-        const lines = envContent.split('\n')
-        const updatedLines = lines.filter(line => {
-          const key = line.split('=')[0]
-          return !key.startsWith('TEST_FIRST_NAME') &&
-                 !key.startsWith('TEST_LAST_NAME') &&
-                 !key.startsWith('TEST_EMAIL') &&
-                 !key.startsWith('TEST_PASSWORD')
-        })
-
-        updatedLines.push(`TEST_FIRST_NAME=${firstName}`)
-        updatedLines.push(`TEST_LAST_NAME=${lastName}`)
-        updatedLines.push(`TEST_EMAIL=${email}`)
-        updatedLines.push(`TEST_PASSWORD=${password}`)
-
-        fs.writeFileSync(envPath, updatedLines.join('\n'), 'utf8')
-
+        const saved = saveContact(contactType, { firstName, lastName, email })
         res.writeHead(200, { 'Content-Type': 'application/json' })
-        res.end(JSON.stringify({ success: true, message: 'Application contact saved successfully.' }))
+        res.end(JSON.stringify({ success: true, message: `Contact information for ${role} saved successfully.` }))
       } catch(err) {
-        res.writeHead(500)
-        res.end(`Error updating .env file: ${err.message}`)
+        res.writeHead(400)
+        res.end(err.message)
       }
     })
 

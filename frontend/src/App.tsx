@@ -88,6 +88,12 @@ function App() {
   const [isContactModalOpen, setIsContactModalOpen] = useState(false)
   const [showApplicationContactModal, setShowApplicationContactModal] = useState(false)
   const [isApplicationReady, setIsApplicationReady] = useState(false)
+  const [contactStatus, setContactStatus] = useState({
+    agent: false,
+    rpo: false,
+    tenant: false,
+    test: false
+  })
 
   // terminalLines holds everything printed to the in-app terminal panel
   // Each entry is a string like "[INFO] Connected" or "[ERROR] Failed"
@@ -102,15 +108,21 @@ function App() {
   useEffect(() => {
     const checkApplicationContact = async () => {
       try {
-        const response = await fetch("/api/check-application-contact")
+        const response = await fetch("/api/contact-status")
         if (!response.ok) {
-          // Application contact doesn't exist, show modal
+          throw new Error("Failed to fetch contact status")
+        }
+        const status = await response.json()
+        setContactStatus(status)
+        
+        if (status.test) {
+          // Test contact exists, proceed normally
+          setIsApplicationReady(true)
+        } else {
+          // Test contact doesn't exist, show modal
           setShowApplicationContactModal(true)
           setIsApplicationReady(false)
-          return
         }
-        // Application contact exists, proceed normally
-        setIsApplicationReady(true)
       } catch (err) {
         console.error("Error checking application contact:", err)
         // On error, show modal to be safe
@@ -335,6 +347,7 @@ function App() {
         onSaveSuccess={() => {
           setShowApplicationContactModal(false)
           setIsApplicationReady(true)
+          setContactStatus(prev => ({ ...prev, test: true }))
         }}
       />
 
@@ -633,6 +646,18 @@ function App() {
       <ContactModal
         isOpen={isContactModalOpen}
         onClose={() => setIsContactModalOpen(false)}
+        onSaveSuccess={async () => {
+          // Reload contact status after saving
+          try {
+            const response = await fetch("/api/contact-status")
+            if (response.ok) {
+              const status = await response.json()
+              setContactStatus(status)
+            }
+          } catch (err) {
+            console.error("Error reloading contact status:", err)
+          }
+        }}
       />
       </div>
       )}
