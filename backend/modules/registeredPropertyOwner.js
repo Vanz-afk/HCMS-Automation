@@ -8,13 +8,24 @@
 
 // TODO: Actually implement the if statement for public vs employee
 
-module.exports = async function registeredPropertyOwner(page, record, email) {
+module.exports = async function registeredPropertyOwner(page, record, contacts) {
+    if (record["Contacts"]["RPOIsADiffPerson"]){ // Is the RPO a different person?
+        var first_name = contacts["rpo"]["firstName"];
+        var last_name = contacts["rpo"]["lastName"];
+        var email = contacts["rpo"]["email"];
+    } else { // If not, use the applicant data
+        var first_name = contacts["test"]["firstName"];
+        var last_name = contacts["test"]["lastName"];
+        var email = contacts["test"]["email"];
+    }
+
+    
     //I'm an individual
     await page.locator('#OrganizationIndicatorNo').click();
 
     //RPA Holder Name
-    await page.locator('#RegisteredPropertyOwner_ContactInfo_ContactIndividual_GivenName').fill('Robot');
-    await page.locator('#RegisteredPropertyOwner_ContactInfo_ContactIndividual_LastName').fill('NotA');
+    await page.locator('#RegisteredPropertyOwner_ContactInfo_ContactIndividual_GivenName').fill(first_name);
+    await page.locator('#RegisteredPropertyOwner_ContactInfo_ContactIndividual_LastName').fill(last_name);
 
     //Business Number
     await page.getByRole('checkbox', { name: 'I declare I do not' }).check();

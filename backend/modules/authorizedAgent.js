@@ -8,15 +8,24 @@
 
 // TODO: Actually implement the if statement for public vs employee
 
-module.exports = async function authorizedAgent(page, record, email) { 
+module.exports = async function authorizedAgent(page, record, contacts) {
+    if (record["Contacts"]["AuthAgentIsSet"]){ // Check if the authorized agent is set
+        var first_name = contacts["agent"]["firstName"];
+        var last_name = contacts["agent"]["lastName"];
+        var email = contacts["agent"]["email"];
+    } else { // If it isn't then hack a solution
+        return null;
+    }
+
+
     // I'm an individual
     await page.locator('#OrganizationIndicatorNo').click();
 
 
 
     //Tentant Holder Name
-    await page.locator('#AgentRole_ContactInfo_ContactIndividual_GivenName').fill('Human');
-    await page.locator('#AgentRole_ContactInfo_ContactIndividual_LastName').fill('Inconspicuous');
+    await page.locator('#AgentRole_ContactInfo_ContactIndividual_GivenName').fill(first_name);
+    await page.locator('#AgentRole_ContactInfo_ContactIndividual_LastName').fill(last_name);
 
     //Business Number
     await page.getByRole('checkbox', { name: 'I declare I do not' }).check();
@@ -26,8 +35,8 @@ module.exports = async function authorizedAgent(page, record, email) {
     await page.locator('#AgentRole_ContactInfo_TelephoneNumber_LocalNumberWithHyphen').fill('6666666');
 
     //Email Address
-    await page.locator('#AgentRole_ContactInfo_EmailAddress_EmailAddressText').fill('aa@bb.ca');
-    await page.locator('#ConfirmEmail').fill('aa@bb.ca');
+    await page.locator('#AgentRole_ContactInfo_EmailAddress_EmailAddressText').fill(email);
+    await page.locator('#ConfirmEmail').fill(email);
     await page.locator('#AgentRole_ContactInfo_CommunicationPreferenceCode_1').click();
 
     //Postal Code
