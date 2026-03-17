@@ -8,13 +8,33 @@
 
 // TODO: Actually implement the if statement for public vs employee
 
-module.exports = async function tenant(page, record, email) {
+module.exports = async function tenant(page, record, contacts) {
+    if (record["Contacts"]["TenantIsRPO"]) { // Is the Tenant the RPO?
+        if (record["Contacts"]["RPOIsADiffPerson"]){ // If yes, but the RPO isnt the applicant
+            var first_name = contacts["rpo"]["firstName"]; // Use the RPO's info
+            var last_name = contacts["rpo"]["lastName"];
+            var email = contacts["rpo"]["email"];
+        } else { // Otherwise use the applicants info (the applicant *IS* the RPO)
+            var first_name = contacts["test"]["firstName"];
+            var last_name = contacts["test"]["lastName"];
+            var email = contacts["test"]["email"];
+        }
+    } else if (record["Contacts"]["TenantIsADiffPerson"]) { // If the tenant isnt the RPO, but is a different person
+        var first_name = contacts["tenant"]["firstName"]; // Use that info
+        var last_name = contacts["tenant"]["lastName"];
+        var email = contacts["tenant"]["email"];
+    } else { // Otherwise, the tenant must be the applicant
+        var first_name = contacts["test"]["firstName"];
+        var last_name = contacts["test"]["lastName"];
+        var email = contacts["test"]["email"];
+    }
+
     //I'm an individual
     await page.locator('#OrganizationIndicatorNo').click();
 
     //RPA Holder Name
-    await page.locator('#TenantRole_ContactInfo_ContactIndividual_GivenName').fill('Human');
-    await page.locator('#TenantRole_ContactInfo_ContactIndividual_LastName').fill('Certifiable');
+    await page.locator('#TenantRole_ContactInfo_ContactIndividual_GivenName').fill(first_name);
+    await page.locator('#TenantRole_ContactInfo_ContactIndividual_LastName').fill(last_name);
 
     //Business Number
     await page.getByRole('checkbox', { name: 'I declare I do not' }).check();

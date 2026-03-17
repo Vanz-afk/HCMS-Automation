@@ -347,7 +347,7 @@ const server = http.createServer((req, res) => {
               // to the next iteration of the loop, running all files simultaneously instead of one
               // at a time. The catch block also never worked because you can't catch a rejected
               // Promise without awaiting it first.
-              await runRecipe(localRecipe, record, send, EMAIL, PASSWORD)
+              await runRecipe(localRecipe, record, readContacts(), send)
             }
             catch(err) {
               send(`Error processing record ${i + 1}, file ${j + 1}: ${err.message}`)

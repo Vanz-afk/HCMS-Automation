@@ -14,7 +14,7 @@ module.exports = async function employeeRadioButtons(page, record) {
     await page.locator('#partBY').click(); // Work Location
     await page.locator('#partCY').click(); // Registered Property Owner
     await page.locator('#partDY').click(); // Tenant
-    await page.locator('#partEY').click(); // Authorized Agent
+    if (record["Contacts"]["AuthAgentIsSet"]){await page.locator('#partEY').click();} // Authorized Agent hacked to work without
     await page.locator('#partFY').click(); // Signs on Private Property
     await page.locator('#partGN').click(); // Entrance onto Provincial Highway
     await page.locator('#partHN').click(); // Buildings, Structures, and Land Use
