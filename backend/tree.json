@@ -96,10 +96,15 @@
         },
         "Sign": {
           "No Status": [
-            "console.log('nec')",
-            "console.log('scelerisque')",
-            "console.log('purus')",
-            "console.log('ultrices')"
+            "publicLoadSite",
+            "publicRadioButtons",
+            "workLocation",
+            "registeredPropertyOwner",
+            "tenant",
+            "authorizedAgent",
+            "signsOnPrivateProperty",
+            "submit",
+            "grabAppNumber"
           ],
           "Permit Application On Hold": [
             "console.log('nec.')",

@@ -9,11 +9,16 @@
 // TODO: Actually implement the if statement for public vs employee
 
 module.exports = async function workLocation(page, record) {
+    let sneaky = "#";
+    if (record.Site == "Employee") {
+        sneaky = "#Location_"
+    }
+
     //Provincial highway dropdown
-    await page.locator('#Location_LocationAddress_Address_NearestHighwayNumber').fill('1');
+    await page.locator(sneaky + 'LocationAddress_Address_NearestHighwayNumber').fill('1');
 
     //Location
-    await page.locator('#Location_LocationAddress_Address_AddressSearch')
+    await page.locator(sneaky + 'LocationAddress_Address_AddressSearch')
     .fill('100 Regina Street South, Waterloo, ON, Canada');
 
     /*

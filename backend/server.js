@@ -405,7 +405,7 @@ const server = http.createServer((req, res) => {
  
         // Create a unique filename using the current time.
         // This prevents old reports from being overwritten.
-        const outputPath = path.join(__dirname, `created_files_${Date.now()}.txt`)
+        const outputPath = path.join(__dirname, `logs`, `created_files_${Date.now()}.txt`)
  
         // Save the report to disk as a normal text file.
         fs.writeFileSync(outputPath, textOutput, 'utf8')

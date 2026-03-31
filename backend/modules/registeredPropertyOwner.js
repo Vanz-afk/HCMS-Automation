@@ -9,14 +9,28 @@
 // TODO: Actually implement the if statement for public vs employee
 
 module.exports = async function registeredPropertyOwner(page, record, contacts) {
-    if (record["Contacts"]["RPOIsADiffPerson"]){ // Is the RPO a different person?
-        var first_name = contacts["rpo"]["firstName"];
-        var last_name = contacts["rpo"]["lastName"];
-        var email = contacts["rpo"]["email"];
-    } else { // If not, use the applicant data
-        var first_name = contacts["test"]["firstName"];
-        var last_name = contacts["test"]["lastName"];
-        var email = contacts["test"]["email"];
+    if (record.Site == "Employee") {
+        if (record["Contacts"]["RPOIsADiffPerson"]){ // Is the RPO a different person?
+            var first_name = contacts["rpo"]["firstName"];
+            var last_name = contacts["rpo"]["lastName"];
+            var email = contacts["rpo"]["email"];
+        } else { // If not, use the applicant data
+            var first_name = contacts["test"]["firstName"];
+            var last_name = contacts["test"]["lastName"];
+            var email = contacts["test"]["email"];
+        }
+    } else {
+        if (record["Contacts"]["RPOIsADiffPerson"]){ // Is the RPO a different person?
+            var first_name = contacts["rpo"]["firstName"];
+            var last_name = contacts["rpo"]["lastName"];
+            var email = contacts["rpo"]["email"];
+            await page.locator('#copyinforadiolistfalse').check();
+        } else { // If not, use the applicant data
+            await page.locator('#copyinforadiolisttrue').check();
+            // Skip everything by proceeding and returning
+            await page.getByRole('button', { name: 'Next' }).click();
+            return null;
+        }
     }
 
     
