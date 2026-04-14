@@ -40,15 +40,27 @@ module.exports = async function registeredPropertyOwner(page, record, contacts) 
     await page.locator('#RegisteredPropertyOwner_ContactInfo_CommunicationPreferenceCode_1').click();
 
     //Postal Code
-    await page.locator('#RegisteredPropertyOwner_LocationAddress_AttemptedPostalCode').fill('L2T4E4'),
+    await page.locator('#RegisteredPropertyOwner_LocationAddress_AttemptedPostalCode').fill('L2T4E4');
+
+    // await Promise.all([
+    // page.waitForResponse(res => {
+    //     const url = res.url().toLowerCase(); //avoid case issues with URL
+    //     return url.includes('lookuppostalcode') && res.status() === 200; //Check if the status contains the numbers we need and if it's OK
+    // }),
+    // page.getByText('Find your address postcode').click(),
+    // ]);
 
     await Promise.all([
     page.waitForResponse(res => {
         const url = res.url().toLowerCase(); //avoid case issues with URL
         return url.includes('lookuppostalcode') && res.status() === 200; //Check if the status contains the numbers we need and if it's OK
     }),
-    page.getByTitle('A button to find address by postcode').click(),
+    // page.getByText('Find your address postcode').click(),
+    page.getByRole('button', { name: 'Find your address' }).click(),
     ]);
+
+    // await page.getByRole('button', { name: 'RegisteredPropertyOwner.LocationAddress.CommandPostalCodeLookup' }).click();
+
     await page.locator('#RegisteredPropertyOwner_LocationAddress_PhysicalAddress_CivicNumber').fill('42');
     await page.getByRole('button', { name: 'Next' }).click();
 }
