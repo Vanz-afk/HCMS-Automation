@@ -47,7 +47,7 @@ module.exports = async function authorizedAgent(page, record, contacts) {
         const url = res.url().toLowerCase(); //avoid case issues with URL
         return url.includes('lookuppostalcode') && res.status() === 200; //Check if the status contains the numbers we need and if it's OK
     }),
-    page.getByTitle('A button to find address by postcode').click(),
+    page.getByRole('button', { name: 'Find your address' }).click(),
     
     ]);
 
