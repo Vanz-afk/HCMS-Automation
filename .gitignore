@@ -1,2 +1,7 @@
 backend/.env
 backend/contacts.json
+node_modules/
+backend/logs/
+dist/
+build/
+.env

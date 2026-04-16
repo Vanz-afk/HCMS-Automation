@@ -1,6 +1,0 @@
-Application Number: 2026-00000638
-        Site: Employee
-        Type: Permit
-        SubType: Sign
-        Status: No Status
-        -------------------------------------
