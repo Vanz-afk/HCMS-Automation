@@ -1,12 +1,11 @@
-// CSS styles for this component
 import './App.css'
 import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import { FileText, Loader2, Plus, Minus, Trash2, Users, Lock } from "lucide-react"
-//import { decode } from 'punycode'
 import { ContactModal } from '@/components/ContactModal'
 import { ApplicationContactModal } from '@/components/ApplicationContactModal'
+import { MFAModal } from '@/components/Mfamodal'
 import { Container, Section, Card, Grid, PageHeader } from "@/components/Layout"
 import { TerminalPanel } from "@/components/TerminalPanel"
 
@@ -81,8 +80,7 @@ interface QueueItem {
   contacts?: ContactInfo //optional...LDR/PC/GI don't have this functionality yet
 }
 
-// This is the clean output format sent to the backend
-//XANDER TODO: Use the boolean flags in runRecipe.js/server.js to decide which .env prefix to load for each contact role.
+// Output format sent to the backend for each queue item
 interface OutputRecord {
   Site: string
   Type: string
@@ -105,17 +103,14 @@ interface ContactInfo {
   authAgentRelation: AuthAgentRelation | null
 }
 
-//VANSH TODO: Read the .env file and return the following in THE SAME format, where boolean is replaced with true or false: { "hasRPO": boolean, "hasTenant": boolean, "hasAuthAgent": boolean }
-//Keep in mind that ALL THREE fields must be filled to count as "has contact info set up" for the application contact check on app load, but for the form logic, they can be mixed and matched 
-//(e.g. you could have RPO and Tenant filled out but no Auth Agent, so you'd show the RPO and Tenant fields in the form but skip the Auth Agent fields)
+// Boolean flags from /api/contact-status — true when that contact type is saved in contacts.json.
+// test = applicant/submitter (required). agent/rpo/tenant are optional and gate Step 4 choices.
 interface ContactStatus {
-  agent: boolean   // AGENT_* fields in .env
-  rpo: boolean     // RPO_* fields in .env
-  tenant: boolean  // TENANT_* fields in .env
-  test: boolean    // TEST_* applicant (wierdly named)
+  agent: boolean
+  rpo: boolean
+  tenant: boolean
+  test: boolean
 }
-
-//JACKSON NOTE: each user is atomic. all fields are full or none. you are able to have scenarios where Tenant is applicant, therefore there is no tenant. if tenant is blank, we assume tenant = applicant
 
 // ============================================================================
 // MAIN APP COMPONENT
@@ -137,6 +132,10 @@ function App() {
   const [isContactModalOpen, setIsContactModalOpen] = useState(false)
   const [showApplicationContactModal, setShowApplicationContactModal] = useState(false)
   const [isApplicationReady, setIsApplicationReady] = useState(false)
+
+  // MFA pause/resume
+  const [showMFAModal, setShowMFAModal] = useState(false)
+
   const [contactStatus, setContactStatus] = useState({
     agent: false,
     rpo: false,
@@ -172,17 +171,12 @@ function App() {
     const checkApplicationContact = async () => {
       try {
         const response = await fetch("/api/contact-status")
-        if (!response.ok) {
-          throw new Error("Failed to fetch contact status")
-        }
+        if (!response.ok) throw new Error("Failed to fetch contact status")
         const status = await response.json()
         setContactStatus(status)
-
         if (status.test) {
-          // Submitter exists — app is ready to use
           setIsApplicationReady(true)
         } else {
-          // Submitter not configured — block with modal
           setShowApplicationContactModal(true)
           setIsApplicationReady(false)
         }
@@ -227,12 +221,7 @@ function App() {
     "No LDR required", "Withdraw", "Final correspondence", "Clarification"
   ]
 
-/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-//NEW AS OF 6/17/24: These boolean flags are used to determine which contact roles to show in Step 4 of the form, and also which credentials 
-//to use in the backend when looking up contacts for each item. We determine these flags based on the selected permit type because currently 
-//only Sign/BLU/Entrance have RPO contacts, and only Encroachment has Tenant contacts. 
-//In the future, if we add more permit types or mix and match contact roles more, we may want to move this logic into a separate function that 
-//checks the permit type against a config object that defines which roles each type has.
+// Standard permits (BLU/Sign/Entrance) have RPO. Encroachment permits do not.
 const isStandardPermit: boolean =
   selectedPermitType === "BLU" ||
   selectedPermitType === "Sign" ||
@@ -243,20 +232,12 @@ const isEncroachmentPermit: boolean =
   selectedPermitType === "Encroachment Util" ||
   selectedPermitType === "Encroachment Other"
 
-  //All this is doing is making it so that if RPO is blank in the .env then it is defualted to Applicant contact
+// If RPO contact is not configured, default standard permits to "RPO = Applicant Contact"
+// so the user isn't blocked from proceeding when RPO isn't set up.
 const effectiveRpoRelation: RPORelation | null =
-    (isStandardPermit && !contactStatus.rpo)
-      ? "RPO = Applicant Contact"
-      : contacts.rpoRelation
-
-//*** JACKSON COME BACK TO THIS LATER */
-
-  //if RPO=Applicant Contact and Tenant = RPO then Tenant = Applicant Contact, so we need to check for that and set Tenant relation to Applicant if RPO relation is Applicant
-  //This means that we DO NOT pull from the tenant portion of the .env file and instead pull from the applicant contact portion
-// const effectiveTenantRelation: TenantRelation | (isEncroachmentPermit && !contactStatus.hasTenantContact)
-//     ? "Tenant = Applicant Contact"
-//     : contacts.tenantRelation === "Tenant = RPO" && effectiveRpoRelation === "RPO = Applicant Contact"
-/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  (isStandardPermit && !contactStatus.rpo)
+    ? "RPO = Applicant Contact"
+    : contacts.rpoRelation
 
   // ============================================================================
   // VALIDATION
@@ -267,24 +248,16 @@ const effectiveRpoRelation: RPORelation | null =
     if (selectedFileType === "Permit" && (!selectedPermitType || !selectedPermitStatus)) return false
     if (selectedFileType === "LDR" && (!selectedLDRType || !selectedLDRStatus)) return false
     
-    //NEW AS OF 6/17/24: Step 4 validation > blocks "add to queue" until all contact choices are selected
-
-    //Check which contact roles are required based on permit type, and validate that the user has made a selection for those roles in the form (contacts state)
-    //"Wait Jackson! Why are you not using contacts.rpoRelation directly? Why are you creating this effectiveRpoRelation variable?"
-    //Because if the user doesn't have an RPO contact set up in the .env, we are defaulting to "RPO = Applicant Contact" for standard permits, so we need to use this effectiveRpoRelation variable to reflect that default logic in our validation. If we just checked contacts.rpoRelation, 
-    //it would be null and fail validation even though we are treating it as "RPO = Applicant Contact" under the hood.
-    if (selectedFileType === "Permit"){
+    // Standard permits (BLU/Sign/Entrance) require RPO, Tenant, and Auth Agent selections.
+    // Encroachment permits have no RPO — only Tenant and Auth Agent.
+    if (isStandardPermit) {
       if (!effectiveRpoRelation) return false
       if (!contacts.tenantRelation) return false
       if (!contacts.authAgentRelation) return false
-    }
-    if (isEncroachmentPermit){
-      //Theres no RPO for enchroachment so we skip that check
+    } else if (isEncroachmentPermit) {
       if (!contacts.tenantRelation) return false
       if (!contacts.authAgentRelation) return false
     }
-
-    //HARDIK TODO: Afer the week of March the 16th, we need contact validation for LDR, PC, GI
 
     return true
   }
@@ -295,34 +268,32 @@ const effectiveRpoRelation: RPORelation | null =
   const addToQueue = () => {
     if (!canAddToQueue()) return
 
-    //NEW AS OF 6/17/24: Here we add a snapshot of the .env file in case anything is changed
     const contactsInfoSnapshot: ContactInfo = {
-      rpoRelation: effectiveRpoRelation,
-      tenantRelation: contacts.tenantRelation,
+      rpoRelation:      effectiveRpoRelation,
+      tenantRelation:   contacts.tenantRelation,
       authAgentRelation: contacts.authAgentRelation,
     }
 
     const newItem: QueueItem = {
-      id: `${selectedFileType}-${Date.now()}`,
+      id:             `${selectedFileType}-${Date.now()}`,
       creationMethod: selectedCreationMethod!,
-      fileType: selectedFileType!,
-      subType: selectedFileType === "Permit" ? selectedPermitType! : selectedFileType === "LDR" ? selectedLDRType! : undefined,
-      status: selectedFileType === "Permit" ? selectedPermitStatus! : selectedFileType === "LDR" ? selectedLDRStatus! : "No Status",
+      fileType:       selectedFileType!,
+      subType:        selectedFileType === "Permit" ? selectedPermitType! : selectedFileType === "LDR" ? selectedLDRType! : undefined,
+      status:         selectedFileType === "Permit" ? selectedPermitStatus! : selectedFileType === "LDR" ? selectedLDRStatus! : "No Status",
       quantity,
-      timestamp: new Date().toLocaleString(),
-      contacts: (isStandardPermit || isEncroachmentPermit ? contactsInfoSnapshot : undefined) //Added to JSON file sent to backend so backend can determine which credentials to use when looking up contacts for this item
+      timestamp:      new Date().toLocaleString(),
+      contacts:       (isStandardPermit || isEncroachmentPermit ? contactsInfoSnapshot : undefined)
     }
 
     setQueue(prev => [...prev, newItem])
     termLog(`Queued: ${newItem.quantity}x ${newItem.fileType}${newItem.subType ? ` (${newItem.subType})` : ''} [${newItem.creationMethod}]`)
-    
+
     setSelectedFileType(null)
     setSelectedPermitType(null)
     setSelectedLDRType(null)
     setSelectedPermitStatus(null)
     setSelectedLDRStatus(null)
     setQuantity(1)
-    //reset step 4 for the next file
     setContacts({ rpoRelation: null, tenantRelation: null, authAgentRelation: null })
   }
 
@@ -331,80 +302,47 @@ const effectiveRpoRelation: RPORelation | null =
     termLog(`Removed item from queue.`)
   }
 
-  // ============================================================================
-  // BUILD OUTPUT RECORDS
-  // Converts internal queue format into the clean format the backend expects
-
-  ////NEW AS OF 6/17/24: Contacts: Allows us to pass contact info down to the backend
-  //Syntax time! The ...() syntax is called the "spread operator". It takes an object and spreads its key-value pairs into a new object. In this case, if item.contacts exists, we create a new Contacts object with boolean flags based on the relations defined in item.contacts, and then we spread that into our output record. 
-  //If item.contacts doesn't exist, we skip this part entirely and the output record won't have a Contacts field. This is a common pattern in JavaScript/TypeScript to conditionally add fields to an object.
-  // ============================================================================
-  const buildOutputRecords = (items: QueueItem[]): OutputRecord[] => {
-    return items.map(item => ({
-      Site: item.creationMethod,
-      Type: item.fileType,
+  // Converts internal queue items into the flat format the backend expects.
+  // Contacts relations are translated to boolean flags for the backend modules.
+  const buildOutputRecords = (items: QueueItem[]): OutputRecord[] =>
+    items.map(item => ({
+      Site:    item.creationMethod,
+      Type:    item.fileType,
       SubType: item.subType ?? "N/A",
-      Status: item.status ?? "No Status",
-      Amount: item.quantity,
-      ...(item.contacts ? { 
+      Status:  item.status  ?? "No Status",
+      Amount:  item.quantity,
+      ...(item.contacts ? {
         Contacts: {
-          RPOIsADiffPerson:    item.contacts.rpoRelation       === "RPO = Different Person",
-          TenantIsADiffPerson: item.contacts.tenantRelation    === "Tenant = Different Person",
-          TenantIsRPO:         item.contacts.tenantRelation    === "Tenant = RPO",
-          TenantIsApplicant:   item.contacts.tenantRelation    === "Tenant = Applicant Contact",
-          AuthAgentIsSet:      item.contacts.authAgentRelation === "Auth. Agent = Different Person",
+          RPOIsADiffPerson:    item.contacts.rpoRelation        === "RPO = Different Person",
+          TenantIsADiffPerson: item.contacts.tenantRelation     === "Tenant = Different Person",
+          TenantIsRPO:         item.contacts.tenantRelation     === "Tenant = RPO",
+          TenantIsApplicant:   item.contacts.tenantRelation     === "Tenant = Applicant Contact",
+          AuthAgentIsSet:      item.contacts.authAgentRelation  === "Auth. Agent = Different Person",
         }
       } : {})
     }))
-  }
 
-  // ============================================================================
-  // SUBMIT / PROCESS QUEUE
-  //
-  // HOW THE NETWORKING WORKS:
-  //
-  // We use two separate mechanisms to talk to the backend:
-  //
-  // 1. HTTP POST (fetch)
-  //    - Used to SEND the queue data to the backend as a JSON file
-  //    - One-shot: we send it, backend says OK or not, done
-  //    - Think of it like sending an email
-  //
-  // 2. Server-Sent Events (SSE) via EventSource
-  //    - Used to RECEIVE ongoing status updates FROM the backend
-  //    - The connection stays open after the POST
-  //    - The backend can push messages to us at any time (e.g. "Created file 3/10")
-  //    - Think of it like a radio broadcast — backend talks, we listen
-  //
-  // WHY NOT WEBSOCKETS?
-  //    - SSE is simpler and one-directional (server → client only), which is all we need
-  //    - WebSockets are bidirectional (both sides talk), more complex, overkill here
-  //
-  // ============================================================================
+  // POSTs the queue as JSON, then reads the response as an SSE stream.
+  // The backend keeps the connection open and sends progress events until it sends "DONE".
   const handleSubmit = async () => {
     if (queue.length === 0) return
-    
+
     setIsLoading(true)
     termLog("=".repeat(50))
     termLog("Submitting queue to backend...")
 
-    // Build and log the output JSON
     const outputRecords = buildOutputRecords(queue)
-    const jsonPayload = JSON.stringify(outputRecords, null, 2)
-    
-    // Log the full JSON to terminal (and browser console) for testing
+    const jsonPayload   = JSON.stringify(outputRecords, null, 2)
+
     termLog("JSON Payload being sent:")
     jsonPayload.split('\n').forEach(line => termLog(`  ${line}`))
 
     try {
-      //POST to /api/process with the JSON payload, Vite proxies this to the backend server at localhost:3001/api/process
       termLog("POST /api/process → sending JSON...")
 
       const response = await fetch('/api/process', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: jsonPayload
       })
 
@@ -414,75 +352,80 @@ const effectiveRpoRelation: RPORelation | null =
         return
       }
 
-      ///response.body is a live pipe directly to every res.write() call in the backend — we can read it as a stream to get real-time updates without waiting for the whole response to finish (which it won't until we send "DONE")
-      //.body! means we're sure the body exists (it should for a fetch response)
-      const reader = await response.body!.getReader()
-      const decoder = new TextDecoder() //decodes bytes into text
-      
-      //just in case the TCP splits one SSE message into multiple chunks, we buffer it until we get a full message (ending with \n\n)
+      const reader  = await response.body!.getReader()
+      const decoder = new TextDecoder()
       let buffer = ''
 
-      //Can you believe this entire block was written in 2 seconds by copilot before I could even react...there goes my career I guess
-      //What does this while loop do? It waits for new data from the backend, adds it to the buffer, and whenever it sees a complete message (ending with \n\n), it processes it. If the message is "DONE", it knows the backend is finished and closes everything out.
-      while (true) {
-        const { done, value } = await reader.read() //wait for the next chunk of data from the backend (this resolves whenever the backend does a res.write, which it does after every file is processed to send an update to us)
-        if (done) break // Stream finished (should only happen after backend sends "DONE"), exit loop
-
-        buffer += decoder.decode(value)// Add the new chunk to our buffer
-
-        // Process complete messages (ending with \n\n)
+      try {
         while (true) {
-          const newlineIndex = buffer.indexOf('\n\n')
-          if (newlineIndex === -1) break // No complete message yet
+          const { done, value } = await reader.read()
+          if (done) break
+
+          buffer += decoder.decode(value)
+
+          while (true) {
+            const newlineIndex = buffer.indexOf('\n\n')
+            if (newlineIndex === -1) break
 
             const rawMessage = buffer.substring(0, newlineIndex)
-            buffer = buffer.substring(newlineIndex + 2) // Remove processed message and \n\n
-          // Strip the "data: " prefix that SSE always adds.
-          // Without this, message is "data: DONE" which never equals "DONE",
-          // so the spinner never stops and the queue never clears.
-          const message = rawMessage.replace(/^data:\s*/, '').trim()
+            buffer           = buffer.substring(newlineIndex + 2)
+            const message    = rawMessage.replace(/^data:\s*/, '').trim()
 
-        
+            // MFA pause sentinel — frontend shows MFA modal
+            if (message === 'WAITING_FOR_CODE') {
+              setShowMFAModal(true)
+              termLog('[ACTION REQUIRED] Automation paused — enter email verification code.')
+              continue
+            }
 
-          // Special sentinel value — backend sends this to signal it's finished
-          if (message === "DONE") {
-            termLog("[OK] SERVER finished processing all files.")
-            termLog("=".repeat(50))
-            reader.cancel()
-            setIsLoading(false)
-            setQueue([])
-            return
+            if (message === 'DONE') {
+              termLog('[OK] SERVER finished processing all files.')
+              termLog('='.repeat(50))
+              reader.cancel()
+              setShowMFAModal(false)
+              setQueue([])
+              return
+            }
+
+            termLog(`[SERVER] ${message}`)
           }
-
-          termLog(`[SERVER] ${message}`)
         }
+      } finally {
+        setIsLoading(false)
       }
 
     } catch (err) {
-      // This catches network errors (backend not running, wrong URL, etc.)
       termLog(`[ERROR] Could not reach server: ${err}`)
-      termLog("[INFO] Make sure server.js is running: node server.js inside the backend/ folder")
+      termLog('[INFO] Make sure server.js is running: node server.js inside the backend/ folder')
       setIsLoading(false)
       setQueue([])
-      return
+    }
+  }
+
+  // ── MFA code submission ────────────────────────────────────────────────────
+  const handleMFACodeSubmit = async (code: string) => {
+    const response = await fetch('/api/submit-code', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code })
+    })
+
+    if (!response.ok) {
+      const text = await response.text()
+      throw new Error(text || 'Failed to submit code')
     }
 
+    setShowMFAModal(false)
+    termLog(`[INFO] Verification code submitted — automation resuming.`)
   }
 
   const getTotalFiles = () => queue.reduce((sum, item) => sum + item.quantity, 0)
 
+
   // ChoiceButton component for Step 4 contacts
   const ChoiceButton = ({
-    label,
-    selected,
-    disabled = false,
-    onClick,
-  }: {
-    label: string
-    selected: boolean
-    disabled?: boolean
-    onClick: () => void
-  }) => (
+    label, selected, disabled = false, onClick
+  }: { label: string; selected: boolean; disabled?: boolean; onClick: () => void }) => (
     <Button
       onClick={onClick}
       disabled={disabled}
@@ -503,12 +446,14 @@ const effectiveRpoRelation: RPORelation | null =
     </Button>
   )
 
+
   // ============================================================================
   // RENDER - Modern, Centered, Responsive Layout
   // ============================================================================
+  // ── Render ─────────────────────────────────────────────────────────────────
   return (
     <>
-      {/* Application Contact Modal - blocks app until saved */}
+      {/* Blocks app until applicant contact is saved */}
       <ApplicationContactModal
         isOpen={showApplicationContactModal}
         onSaveSuccess={() => {
@@ -518,18 +463,25 @@ const effectiveRpoRelation: RPORelation | null =
         }}
       />
 
-      {/* Main App - only show if application contact is set up */}
+      {/* MFA code entry — shown when backend sends WAITING_FOR_CODE via SSE */}
+      <MFAModal
+        isOpen={showMFAModal}
+        onSubmit={handleMFACodeSubmit}
+      />
+
       {isApplicationReady && (
         <div className="min-h-screen w-full bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 pb-32 md:pb-40">
-          
-          {/* Header with branding */}
+
+          {/* Header */}
           <header className="sticky top-0 z-40 border-b border-slate-700/50 backdrop-blur-sm bg-slate-900/95 shadow-md">
             <Container>
               <div className="flex items-center justify-between py-4 md:py-5">
                 <PageHeader
-                  icon={<div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center shadow-lg">
-                    <FileText className="w-6 h-6 text-white" />
-                  </div>}
+                  icon={
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center shadow-lg">
+                      <FileText className="w-6 h-6 text-white" />
+                    </div>
+                  }
                   title="Permit Management System"
                   subtitle="Streamline your permit workflow"
                 />
@@ -547,6 +499,7 @@ const effectiveRpoRelation: RPORelation | null =
           {/* Main Content */}
           <main className="py-8 md:py-12 space-y-8">
             <Container>
+
               {/* Step 1: Creation Method */}
               <Section title="Step 1: Creation Method" subtitle="Who is creating this file?">
                 <Card>
@@ -569,8 +522,8 @@ const effectiveRpoRelation: RPORelation | null =
               </Section>
 
               {/* Step 2: File Type */}
-              <Section 
-                title="Step 2: File Type" 
+              <Section
+                title="Step 2: File Type"
                 subtitle="Select the category of file to create."
                 className={selectedCreationMethod ? "" : "opacity-50 pointer-events-none"}
               >
@@ -606,7 +559,6 @@ const effectiveRpoRelation: RPORelation | null =
                   <Grid cols={1}>
                     <Card>
                       <div className="space-y-6">
-                        {/* Permit Type */}
                         {selectedFileType === "Permit" && (
                           <div>
                             <Label className="text-sm font-semibold text-slate-300 mb-3 block">Permit Type</Label>
@@ -631,7 +583,6 @@ const effectiveRpoRelation: RPORelation | null =
                           </div>
                         )}
 
-                        {/* LDR Type */}
                         {selectedFileType === "LDR" && (
                           <div>
                             <Label className="text-sm font-semibold text-slate-300 mb-3 block">LDR Type</Label>
@@ -653,7 +604,6 @@ const effectiveRpoRelation: RPORelation | null =
                           </div>
                         )}
 
-                        {/* Permit Status */}
                         {selectedFileType === "Permit" && selectedPermitType && (
                           <div>
                             <Label className="text-sm font-semibold text-slate-300 mb-3 block">Permit Status</Label>
@@ -676,7 +626,6 @@ const effectiveRpoRelation: RPORelation | null =
                           </div>
                         )}
 
-                        {/* LDR Status */}
                         {selectedFileType === "LDR" && selectedLDRType && (
                           <div>
                             <Label className="text-sm font-semibold text-slate-300 mb-3 block">LDR Status</Label>
@@ -699,7 +648,7 @@ const effectiveRpoRelation: RPORelation | null =
                           </div>
                         )}
 
-                        {/* Quantity Control */}
+                        {/* Quantity */}
                         <div>
                           <Label className="text-sm font-semibold text-slate-300 mb-3 block">Quantity</Label>
                           <div className="flex items-center gap-4 max-w-xs">
@@ -723,7 +672,6 @@ const effectiveRpoRelation: RPORelation | null =
                           </div>
                         </div>
 
-                        {/* Add to Queue Button */}
                         <Button
                           onClick={addToQueue}
                           disabled={!canAddToQueue()}
@@ -742,7 +690,7 @@ const effectiveRpoRelation: RPORelation | null =
                 <Section title="Step 4: Contacts" subtitle="Define the contact relationships for this file">
                   <Card>
                     <div className="space-y-6">
-                      {/* Standard Permits */}
+
                       {isStandardPermit && (
                         <div className="space-y-6">
                           <div className="bg-slate-700/40 rounded-lg p-4 border border-slate-600">
@@ -750,7 +698,6 @@ const effectiveRpoRelation: RPORelation | null =
                             <p className="text-slate-300 text-sm">Applicant Contact · RPO · Tenant · Authorized Agent</p>
                           </div>
 
-                          {/* RPO Choice */}
                           <div>
                             <div className="flex items-center gap-2 mb-3">
                               <Label className="text-sm font-semibold text-slate-300">RPO Relationship</Label>
@@ -777,7 +724,6 @@ const effectiveRpoRelation: RPORelation | null =
                             </Grid>
                           </div>
 
-                          {/* Tenant Choice */}
                           <div>
                             <Label className="text-sm font-semibold text-slate-300 mb-3 block">Tenant Relationship</Label>
                             <Grid cols={1}>
@@ -795,7 +741,6 @@ const effectiveRpoRelation: RPORelation | null =
                             </Grid>
                           </div>
 
-                          {/* Auth Agent Choice */}
                           <div>
                             <Label className="text-sm font-semibold text-slate-300 mb-3 block">Authorized Agent</Label>
                             <Grid cols={1}>
@@ -815,7 +760,6 @@ const effectiveRpoRelation: RPORelation | null =
                         </div>
                       )}
 
-                      {/* Encroachment Permits */}
                       {isEncroachmentPermit && (
                         <div className="space-y-6">
                           <div className="bg-slate-700/40 rounded-lg p-4 border border-slate-600">
@@ -823,7 +767,6 @@ const effectiveRpoRelation: RPORelation | null =
                             <p className="text-slate-300 text-sm">Applicant Contact · Tenant · Authorized Agent</p>
                           </div>
 
-                          {/* Tenant Choice */}
                           <div>
                             <Label className="text-sm font-semibold text-slate-300 mb-3 block">Tenant Relationship</Label>
                             <Grid cols={1}>
@@ -841,7 +784,6 @@ const effectiveRpoRelation: RPORelation | null =
                             </Grid>
                           </div>
 
-                          {/* Auth Agent Choice */}
                           <div>
                             <Label className="text-sm font-semibold text-slate-300 mb-3 block">Authorized Agent</Label>
                             <Grid cols={1}>
@@ -866,8 +808,8 @@ const effectiveRpoRelation: RPORelation | null =
               )}
 
               {/* Processing Queue */}
-              <Section 
-                title="Processing Queue" 
+              <Section
+                title="Processing Queue"
                 subtitle={`${getTotalFiles()} file${getTotalFiles() !== 1 ? 's' : ''} in queue`}
               >
                 <Card>
@@ -890,11 +832,11 @@ const effectiveRpoRelation: RPORelation | null =
                             </div>
                             <div className="flex-1">
                               <div className="flex items-center gap-2 flex-wrap mb-1">
-                                <span
-                                  className={`text-xs px-2 py-1 rounded font-semibold ${
-                                    item.creationMethod === "Public" ? "bg-green-700/30 text-green-300 border border-green-600" : "bg-purple-700/30 text-purple-300 border border-purple-600"
-                                  }`}
-                                >
+                                <span className={`text-xs px-2 py-1 rounded font-semibold ${
+                                  item.creationMethod === "Public"
+                                    ? "bg-green-700/30 text-green-300 border border-green-600"
+                                    : "bg-purple-700/30 text-purple-300 border border-purple-600"
+                                }`}>
                                   {item.creationMethod}
                                 </span>
                                 <span className="font-semibold text-slate-100">{item.fileType}</span>
@@ -941,22 +883,17 @@ const effectiveRpoRelation: RPORelation | null =
             </Container>
           </main>
 
-          {/* Collapsible Terminal Panel */}
           <TerminalPanel lines={terminalLines} isLoading={isLoading} />
         </div>
       )}
 
-      {/* Contact Modal */}
       <ContactModal
         isOpen={isContactModalOpen}
         onClose={() => setIsContactModalOpen(false)}
         onSaveSuccess={async () => {
           try {
             const response = await fetch("/api/contact-status")
-            if (response.ok) {
-              const status = await response.json()
-              setContactStatus(status)
-            }
+            if (response.ok) setContactStatus(await response.json())
           } catch (err) {
             console.error("Error reloading contact status:", err)
           }

@@ -94,8 +94,6 @@ function saveContact(type, contactData) {
 
 module.exports = {
   readContacts,
-  writeContacts,
   getContactStatus,
-  getContact,
   saveContact
 }

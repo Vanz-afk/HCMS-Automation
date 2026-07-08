@@ -1,33 +1,21 @@
 // backend/modules/tenant.js
-// Written by Xander Dutfield / extracted from createSignPermit.spec.ts
-
-// Add all of the tenant related things
-
-// SHARED MODULE: this can be used by both public and employee side scripts
-
-
-// TODO: Actually implement the if statement for public vs employee
+// Fills the Tenant section.
+// PLACEHOLDER: phone and postal code are test fixtures — not production values.
 
 module.exports = async function tenant(page, record, contacts) {
-    if (record["Contacts"]["TenantIsRPO"]) { // Is the Tenant the RPO?
-        if (record["Contacts"]["RPOIsADiffPerson"]){ // If yes, but the RPO isnt the applicant
-            var first_name = contacts["rpo"]["firstName"]; // Use the RPO's info
-            var last_name = contacts["rpo"]["lastName"];
-            var email = contacts["rpo"]["email"];
-        } else { // Otherwise use the applicants info (the applicant *IS* the RPO)
-            var first_name = contacts["test"]["firstName"];
-            var last_name = contacts["test"]["lastName"];
-            var email = contacts["test"]["email"];
-        }
-    } else if (record["Contacts"]["TenantIsADiffPerson"]) { // If the tenant isnt the RPO, but is a different person
-        var first_name = contacts["tenant"]["firstName"]; // Use that info
-        var last_name = contacts["tenant"]["lastName"];
-        var email = contacts["tenant"]["email"];
-    } else { // Otherwise, the tenant must be the applicant
-        var first_name = contacts["test"]["firstName"];
-        var last_name = contacts["test"]["lastName"];
-        var email = contacts["test"]["email"];
+    // Resolve which contact record to use for the tenant slot:
+    //   TenantIsRPO       → same contact as RPO (which may itself resolve to applicant)
+    //   TenantIsADiffPerson → dedicated tenant contact
+    //   otherwise           → applicant contact (test)
+    let contactSource
+    if (record.Contacts.TenantIsRPO) {
+        contactSource = record.Contacts.RPOIsADiffPerson ? contacts.rpo : contacts.test
+    } else if (record.Contacts.TenantIsADiffPerson) {
+        contactSource = contacts.tenant
+    } else {
+        contactSource = contacts.test
     }
+    const { firstName: first_name, lastName: last_name, email } = contactSource
 
     //I'm an individual
     await page.locator('#OrganizationIndicatorNo').click();

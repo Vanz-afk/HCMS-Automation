@@ -1,21 +1,11 @@
 // backend/modules/authorizedAgent.js
-// Written by Xander Dutfield / extracted from createSignPermit.spec.ts
-
-// Add all of the authorized Agent related things
-
-// SHARED MODULE: this can be used by both public and employee side scripts
-
-
-// TODO: Actually implement the if statement for public vs employee
+// Fills the Authorized Agent section, or skips if no agent is configured.
+// PLACEHOLDER: phone and postal code are test fixtures — not production values.
 
 module.exports = async function authorizedAgent(page, record, contacts) {
-    if (record["Contacts"]["AuthAgentIsSet"]){ // Check if the authorized agent is set
-        var first_name = contacts["agent"]["firstName"];
-        var last_name = contacts["agent"]["lastName"];
-        var email = contacts["agent"]["email"];
-    } else { // If it isn't then hack a solution
-        return null;
-    }
+    if (!record.Contacts.AuthAgentIsSet) return null
+
+    const { firstName: first_name, lastName: last_name, email } = contacts.agent
 
 
     // I'm an individual

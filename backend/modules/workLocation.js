@@ -10,11 +10,15 @@
 
 module.exports = async function workLocation(page, record) {
     //Provincial highway dropdown
-    await page.locator('#Location_LocationAddress_Address_NearestHighwayNumber').fill('1');
+    await page.getByRole('combobox', { name: 'Provincial highway *' }).fill('11')
+    //await page.locator('#Location_LocationAddress_Address_NearestHighwayNumber').fill('1');
+    //await page.locator('#Location_LocationAddress_Address_NearestHighwayNumber').fill('121');
+    await page.keyboard.press('Tab');
 
     //Location
-    await page.locator('#Location_LocationAddress_Address_AddressSearch')
-    .fill('100 Regina Street South, Waterloo, ON, Canada');
+    await page.getByRole('combobox', { name: 'Search For a Place' }).fill('100 Regina Street South, Waterloo, ON, Canada')
+    //Location — gmp-place-autocomplete uses a closed shadow root; chain the locator to pierce it
+    //await page.locator('gmp-place-autocomplete').locator('input[part="input"]').fill('100 Regina Street South, Waterloo, ON, Canada')
 
     /*
     This prevents a race condition. There's an odd behaviour regarding the locate on map button:

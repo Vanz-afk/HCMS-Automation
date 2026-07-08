@@ -1,23 +1,10 @@
 // backend/modules/registeredPropertyOwner.js
-// Written by Xander Dutfield / extracted from createSignPermit.spec.ts
-
-// Add all of the registered property owner things
-
-// SHARED MODULE: this can be used by both public and employee side scripts
-
-
-// TODO: Actually implement the if statement for public vs employee
+// Fills the Registered Property Owner section.
+// PLACEHOLDER: phone, postal code, and civic number are test fixtures — not production values.
 
 module.exports = async function registeredPropertyOwner(page, record, contacts) {
-    if (record["Contacts"]["RPOIsADiffPerson"]){ // Is the RPO a different person?
-        var first_name = contacts["rpo"]["firstName"];
-        var last_name = contacts["rpo"]["lastName"];
-        var email = contacts["rpo"]["email"];
-    } else { // If not, use the applicant data
-        var first_name = contacts["test"]["firstName"];
-        var last_name = contacts["test"]["lastName"];
-        var email = contacts["test"]["email"];
-    }
+    const contactSource = record.Contacts.RPOIsADiffPerson ? contacts.rpo : contacts.test
+    const { firstName: first_name, lastName: last_name, email } = contactSource
 
     
     //I'm an individual
