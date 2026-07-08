@@ -125,15 +125,3 @@ export const TerminalPanel: React.FC<TerminalPanelProps> = ({ lines, isLoading }
   )
 }
 
-/**
- * Floating Terminal Button - shown when terminal is minimized
- * Use this if you want a floating button approach instead of fixed bottom panel
- */
-export const FloatingTerminalButton: React.FC<{ lineCount: number }> = ({ lineCount }) => (
-  <div className="fixed bottom-4 right-4 z-40">
-    <Button className="bg-slate-700 hover:bg-slate-600 text-white gap-2 shadow-lg rounded-full">
-      <Terminal className="w-4 h-4" />
-      <span className="text-xs font-semibold">{lineCount} lines</span>
-    </Button>
-  </div>
-)

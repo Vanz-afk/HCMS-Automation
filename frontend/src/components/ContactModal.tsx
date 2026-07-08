@@ -129,7 +129,11 @@ export function ContactModal({ isOpen, onClose, onSaveSuccess }: ContactModalPro
               {roles.map(role => (
                 <button
                   key={role}
-                  onClick={() => setSelectedRole(role)}
+                  onClick={() => {
+                    setSelectedRole(role)
+                    setFormData({ firstName: "", lastName: "", email: "" })
+                    setMessage(null)
+                  }}
                   className={`px-4 py-3 rounded-lg text-sm font-medium transition-all text-left ${
                     selectedRole === role
                       ? "bg-blue-600 text-white ring-2 ring-blue-400"

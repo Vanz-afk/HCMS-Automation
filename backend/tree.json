@@ -4,10 +4,15 @@
       "Permit": {
         "BLU": {
           "No Status": [
-            "console.log('Lorem')",
-            "console.log('ipsum')",
-            "console.log('dolor')",
-            "console.log('sit')"
+            "Publicloadsite",
+            "employeeRadioButtons",
+            "workLocation",
+            "registeredPropertyOwner",
+            "tenant",
+            "authorizedAgent",
+            "signsOnPrivateProperty",
+            "submit",
+            "grabAppNumber"
           ],
           "Permit Application On Hold": [
             "console.log('amet,')",
@@ -558,10 +563,15 @@
       "LDR": {
         "Site Specific": {
           "No Status": [
-            "console.log('ac')",
-            "console.log('lacus')",
-            "console.log('sed')",
-            "console.log('pretium.')"
+            "Publicloadsite",
+            "PublicLDRSit",
+            "workLocation",
+            "registeredPropertyOwner",
+            "tenant",
+            "authorizedAgent",
+            "signsOnPrivateProperty",
+            "submit",
+            "grabAppNumber"
           ],
           "LDR Review processes": [
             "console.log('Donec')",
